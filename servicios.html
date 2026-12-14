@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios B2B, Pack Multi-RADS y Auditoría de Tesis — Dr. Juan Valdez</title>
+  <meta name="description" content="Portafolio profesional de productividad radiológica, infraestructura local DICOM Web (Zero-PHI) y auditoría metodológica/bioestadística de tesis médicas en República Dominicana y LATAM.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #134e4a;
+      --primary-hover: #0f3f3c;
+      --primary-soft: #f0fdfa;
+      --accent: #b45309;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: #ccfbf1;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.24); }
+    main {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0 12px;
+    }
+    .card ul {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card li { margin-bottom: 6px; }
+    .cta {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cta:hover { background: var(--primary-hover); }
+    .cta-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      margin-top: 8px;
+    }
+    .cta-secondary:hover { background: var(--primary-soft); }
+    .trust-box {
+      margin-top: 24px;
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      font-size: 0.9rem;
+      color: #134e4a;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Soluciones de Productividad Radiológica, DICOM Local y Bioestadística</h1>
+        <p>Dr. Juan Enrique Valdez Rodríguez · Médico Residente de Radiología e Imágenes Diagnósticas (Santiago, R.D.)</p>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn" href="index.html">← Calculadora Multi-RADS Gratuita</a>
+        <a class="nav-btn" href="https://www.linkedin.com/in/drjuanvaldez" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Herramientas listas para implementación clínica, académica y B2B</h2>
+      <p>Todo el portafolio opera bajo enfoque <strong>Zero-PHI</strong> (sin transferencia de datos de pacientes a la nube), cumplimiento de la <strong>Ley 172-13</strong> de Protección de Datos y estricto alcance de productividad documental e informática de imágenes.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">PRODUCTO DIGITAL · DESCARGA INMEDIATA</span>
+          <h3>1. Pack Profesional Multi-RADS 2025–2026</h3>
+          <div class="price">US$ 39 Individual · US$ 69 Centro</div>
+          <ul>
+            <li><strong>6 plantillas Word (.docx)</strong>: BI-RADS v2025 (Mamografía, US, Multimodal), TI-RADS, O-RADS US y LI-RADS.</li>
+            <li><strong>Macros Espanso (.yml)</strong> y tabla de fragmentos rápidos <strong>(.csv)</strong> listos para RIS/dictado.</li>
+            <li>Tarjeta de referencia rápida PDF y guía de instalación en 3 minutos.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" href="mailto:juan.e.vr@gmail.com?subject=Solicitud%20Pack%20Profesional%20Multi-RADS%202026">Solicitar Acceso / Checkout</a>
+          <a class="cta cta-secondary" href="index.html">Probar Calculadora Web Gratuita</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">B2B REPÚBLICA DOMINICANA · LLAVE EN MANO</span>
+          <h3>2. Suite DICOM Web Privada &amp; Respaldo Local</h3>
+          <div class="price">US$ 800 – 1,200 (CBCT Dental) · US$ 1,200 – 1,800 (Centros)</div>
+          <ul>
+            <li>Servidor local <strong>Orthanc PACS + Visor Web</strong> en su red LAN: <strong>cero licencias anuales por usuario</strong>.</li>
+            <li>Ideal para clínicas odontológicas/maxilofaciales (CBCT) y centros diagnósticos (RX/US/TC/RM).</li>
+            <li>Instalación con datos sintéticos de prueba, respaldo automatizado y contrato de alcance cerrado.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" href="mailto:juan.e.vr@gmail.com?subject=Demo%20Suite%20DICOM%20Web%20Privada%20B2B">Agendar Demo Técnica de 15 min</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">ACADÉMICO · ENTREGA 48–72 H</span>
+          <h3>3. Auditoría Metodológica y Bioestadística Express</h3>
+          <div class="price">RD$ 7,500 · RD$ 12,500 · RD$ 16,500</div>
+          <ul>
+            <li>Revisión de diseño, criterios de selección, consistencia estadística y formato Vancouver/APA.</li>
+            <li>Simulación de preguntas difíciles de jurado para residentes e internos (PUCMM, UTESA, UASD, UNIBE).</li>
+            <li><strong>Cláusula ética estricta:</strong> matrices 100% anonimizadas; cero <em>ghostwriting</em> ni fabricación de datos.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" href="mailto:juan.e.vr@gmail.com?subject=Auditoria%20Metodologica%20Express%20de%20Tesis">Enviar Matriz Anonimizada</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="trust-box">
+      <strong>Aviso de Alcance Profesional y Privacidad:</strong> Los productos digitales y soluciones DICOM web aquí descritos son herramientas de productividad documental e informática de imágenes médicas para visualización de referencia interna; no sustituyen estaciones diagnósticas primarias certificadas ni constituyen servicios de telerradiología o lectura diagnóstica independiente.
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Dr. Juan Enrique Valdez Rodríguez · Santiago de los Caballeros, R.D. · Contacto: <a href="mailto:juan.e.vr@gmail.com">juan.e.vr@gmail.com</a>
+  </footer>
+</body>
+</html>
