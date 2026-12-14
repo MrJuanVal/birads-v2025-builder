@@ -1,8 +1,8 @@
 window.CHECKOUT_CONFIG = {
-  is_live_checkout: false,
-  multirads_individual: "mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20Multi-RADS%202026%20(Individual%20US%2439)",
-  multirads_centro: "mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20Multi-RADS%202026%20(Centro%20US%2469)",
-  birads_solo: "mailto:juan.e.vr@gmail.com?subject=Pack%20ACR%20BI-RADS%20v2025%20(US%2419)"
+  "is_live_checkout": true,
+  "multirads_individual": "https://buy.polar.sh/polar_cl_WvlkeC78OOc2qAlMOdPGkh4tQRNLzBhLBExdy3Qalun",
+  "multirads_centro": "https://buy.polar.sh/polar_cl_IojLO5le1hYvBdIbzAVSsz1PQBo51p0rll7EF0bRRDF",
+  "birads_solo": "https://buy.polar.sh/polar_cl_xF6EWJoWqqbV4BsLBMTXbjfLWBxcc2xz6qlcX0Kf92V"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
