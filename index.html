@@ -21,10 +21,10 @@
   </script>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f7f6f2;
       --surface: #ffffff;
-      --primary: #134e4a;
-      --primary-hover: #0f3f3c;
+      --primary: #0f4c45;
+      --primary-hover: #0a3833;
       --primary-soft: #f0fdfa;
       --accent: #b45309;
       --border: #cbd5e1;
@@ -192,7 +192,7 @@
     }
     .check-row input { width: auto; cursor: pointer; }
     .subpanel {
-      background: #f8fafc;
+      background: #f7f6f2;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 12px;
@@ -220,7 +220,7 @@
     .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
     pre#reportOutput {
       background: #0f172a;
-      color: #f8fafc;
+      color: #f7f6f2;
       padding: 16px;
       border-radius: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -258,6 +258,7 @@
   </style>
 </head>
 <body>
+  <div style="background:#0B1315;color:#F7F6F2;padding:6px 20px;font-size:0.78rem;letter-spacing:0.04em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1E293B;"><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#B45309" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#F7F6F2"/></svg>BOHITÍO · Clinical AI &amp; Imaging Informatics</span><span style="color:#CBD5E1;">Dr. Juan Valdez, MD · Zero-PHI</span></div>
   <header>
     <div class="header-inner">
       <div>
@@ -835,7 +836,7 @@
       </div>
       <div class="card">
         <h2>Reporte Estructurado TI-RADS</h2>
-        <pre id="tiOut" style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
+        <pre id="tiOut" style="white-space:pre-wrap;font-family:inherit;background:#f7f6f2;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
         <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('tiOut').textContent)">Copiar Reporte TI-RADS</button>
       </div>
     </div>
@@ -875,7 +876,7 @@
       </div>
       <div class="card">
         <h2>Reporte Estructurado O-RADS US</h2>
-        <pre id="orOut" style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
+        <pre id="orOut" style="white-space:pre-wrap;font-family:inherit;background:#f7f6f2;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
         <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('orOut').textContent)">Copiar Reporte O-RADS</button>
       </div>
     </div>
@@ -897,26 +898,26 @@
       </div>
       <div class="card">
         <h2>Reporte Estructurado LI-RADS</h2>
-        <pre id="liOut" style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
+        <pre id="liOut" style="white-space:pre-wrap;font-family:inherit;background:#f7f6f2;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
         <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('liOut').textContent)">Copiar Reporte LI-RADS</button>
       </div>
     </div>
   </div>
 
   <section style="max-width:1200px;margin:0 auto 28px;padding:0 16px;">
-    <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #134e4a;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0f4c45;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <div>
         <strong style="font-size:1rem;color:#0f172a;">Pack Profesional Multi-RADS 2025–2026 (Word .docx + Macros Espanso + Tarjetas Rápidas)</strong>
         <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">6 plantillas .docx (BI-RADS v2025, TI-RADS, O-RADS US y LI-RADS), fragmentos RIS (.csv), macros Espanso (.yml) y tarjeta rápida PDF.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="pack-multirads.html" style="background:#ffffff;color:#134e4a;border:1px solid #134e4a;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 14px;border-radius:8px;white-space:nowrap;">Ver Vista Previa y Demo</a>
-        <a id="btnProPack" data-checkout="multirads_individual" href="pack-multirads.html" style="background:#134e4a;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro (US$ 39)</a>
+        <a href="pack-multirads.html" style="background:#ffffff;color:#0f4c45;border:1px solid #0f4c45;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 14px;border-radius:8px;white-space:nowrap;">Ver Vista Previa y Demo</a>
+        <a id="btnProPack" data-checkout="multirads_individual" href="pack-multirads.html" style="background:#0f4c45;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro (US$ 39)</a>
       </div>
     </div>
   </section>
 
-  <div id="copyToast" style="display:none;position:fixed;bottom:18px;right:18px;z-index:9999;background:#134e4a;color:#ffffff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.18);font-size:0.86rem;max-width:340px;">
+  <div id="copyToast" style="display:none;position:fixed;bottom:18px;right:18px;z-index:9999;background:#0f4c45;color:#ffffff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.18);font-size:0.86rem;max-width:340px;">
     Reporte copiado. ¿Reportas &gt;10 estudios/día? <a href="pack-multirads.html" style="color:#fde68a;font-weight:700;text-decoration:underline;">Ver Pack Word + Espanso →</a>
   </div>
   <script src="checkout_config.js"></script>
