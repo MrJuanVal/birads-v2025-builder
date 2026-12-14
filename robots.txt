@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrjuanval.github.io/birads-v2025-builder/sitemap.xml

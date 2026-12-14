@@ -8,6 +8,17 @@
   <meta property="og:title" content="Constructor ACR BI-RADS® v2025 (Zero-PHI)">
   <meta property="og:description" content="Herramienta gratuita 100% client-side para estructurar reportes mamográficos bajo los cambios ACR BI-RADS® v2025.">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://mrjuanval.github.io/birads-v2025-builder/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Suite Multi-RADS Zero-PHI (BI-RADS v2025, TI-RADS, O-RADS US, LI-RADS)",
+    "applicationCategory": "MedicalApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -896,17 +907,30 @@
     <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #134e4a;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <div>
         <strong style="font-size:1rem;color:#0f172a;">Pack Profesional Multi-RADS 2025–2026 (Word .docx + Macros Espanso + Tarjetas Rápidas)</strong>
-        <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">3 plantillas .docx listas para dictado/Word, 25 fragmentos rápidos, macros Espanso y tarjeta de referencia rápida.</p>
+        <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">6 plantillas .docx (BI-RADS v2025, TI-RADS, O-RADS US y LI-RADS), fragmentos RIS (.csv), macros Espanso (.yml) y tarjeta rápida PDF.</p>
       </div>
-      <a id="btnProPack" href="mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20ACR%20BI-RADS%20v2025" target="_blank" rel="noopener" style="background:#134e4a;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="pack-multirads.html" style="background:#ffffff;color:#134e4a;border:1px solid #134e4a;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 14px;border-radius:8px;white-space:nowrap;">Ver Vista Previa y Demo</a>
+        <a id="btnProPack" data-checkout="multirads_individual" href="pack-multirads.html" style="background:#134e4a;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro (US$ 39)</a>
+      </div>
     </div>
   </section>
 
+  <div id="copyToast" style="display:none;position:fixed;bottom:18px;right:18px;z-index:9999;background:#134e4a;color:#ffffff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.18);font-size:0.86rem;max-width:340px;">
+    Reporte copiado. ¿Reportas &gt;10 estudios/día? <a href="pack-multirads.html" style="color:#fde68a;font-weight:700;text-decoration:underline;">Ver Pack Word + Espanso →</a>
+  </div>
+  <script src="checkout_config.js"></script>
   <script>
-    const PRO_PACK_URL = "mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20ACR%20BI-RADS%20v2025";
-    document.addEventListener("DOMContentLoaded", () => {
-      const cta = document.getElementById("btnProPack");
-      if (cta && PRO_PACK_URL) cta.setAttribute("href", PRO_PACK_URL);
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn && /copiar/i.test(btn.textContent || "")) {
+        const t = document.getElementById("copyToast");
+        if (t) {
+          t.style.display = "block";
+          clearTimeout(window.__toastTimer);
+          window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 6000);
+        }
+      }
     });
   </script>
 
