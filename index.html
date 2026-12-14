@@ -492,6 +492,201 @@
         <div id="alertsBox" class="alerts-box"></div>
         <h2>Vista Previa del Informe Estructurado</h2>
         <pre id="reportOutput"></pre>
+        <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--primary-soft);border:1px solid #99f6e4;font-size:0.86rem;">
+          <strong style="color:var(--primary);">¿Reportas en Word, RIS o dictado?</strong>
+          <p style="margin:4px 0 10px;color:var(--muted);">Descarga el <strong>Pack Multi-RADS V2</strong> (147 plantillas BI-RADS v2025 + TI-RADS/O-RADS/LI-RADS + Espanso 1-clic).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
+            <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Pack Individual $39 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /#panel-birads -->
+
+  <!-- PANEL ACR TI-RADS -->
+  <div id="panel-tirads" class="rads-panel" style="display:none;">
+    <div class="container">
+      <div class="form-col">
+        <div class="card">
+          <h2>ACR TI-RADS™ — Nódulo Tiroideo (US)</h2>
+          <div class="field">
+            <label for="tiSize">Tamaño máximo del nódulo (mm)</label>
+            <input type="number" id="tiSize" value="18" min="1" max="150">
+          </div>
+          <div class="field">
+            <label for="tiComp">Composición</label>
+            <select id="tiComp">
+              <option value="0|quístico o casi completamente quístico">Quístico / casi completamente quístico (0 pts)</option>
+              <option value="0|espongiforme">Espongiforme (0 pts)</option>
+              <option value="1|mixto quístico y sólido">Mixto quístico y sólido (1 pt)</option>
+              <option value="2|sólido o casi completamente sólido" selected>Sólido o casi completamente sólido (2 pts)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tiEcho">Ecogenicidad</label>
+            <select id="tiEcho">
+              <option value="0|anecoico">Anecoico (0 pts)</option>
+              <option value="1|hiperecoico o isoecoico">Hiperecoico o isoecoico (1 pt)</option>
+              <option value="2|hipoecoico" selected>Hipoecoico (2 pts)</option>
+              <option value="3|muy hipoecoico">Muy hipoecoico (3 pts)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tiShape">Forma</label>
+            <select id="tiShape">
+              <option value="0|más ancho que alto" selected>Más ancho que alto (0 pts)</option>
+              <option value="3|más alto que ancho">Más alto que ancho (3 pts)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tiMargin">Márgenes</label>
+            <select id="tiMargin">
+              <option value="0|lisos" selected>Lisos (0 pts)</option>
+              <option value="0|mal definidos">Mal definidos (0 pts)</option>
+              <option value="2|lobulados o irregulares">Lobulados o irregulares (2 pts)</option>
+              <option value="3|extensión extratiroidea">Extensión extratiroidea (3 pts)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tiFoci">Focos ecogénicos</label>
+            <select id="tiFoci">
+              <option value="0|sin focos ecogénicos" selected>Ninguno / artefacto en cola de cometa grande (0 pts)</option>
+              <option value="1|macrocalcificaciones">Macrocalcificaciones (1 pt)</option>
+              <option value="2|calcificaciones periféricas (en cáscara)">Calcificaciones periféricas / en cáscara (2 pts)</option>
+              <option value="3|focos ecogénicos puntiformes">Focos ecogénicos puntiformes (3 pts)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="preview-col sticky-panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;">Informe Estructurado TI-RADS™</h2>
+            <button type="button" class="btn-primary" onclick="copyTextById('tiOut')">Copiar Texto Puro</button>
+          </div>
+          <pre id="tiOut"></pre>
+          <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--primary-soft);border:1px solid #99f6e4;font-size:0.86rem;">
+            <strong style="color:var(--primary);">Pack Multi-RADS V2 (TI-RADS + Espanso)</strong>
+            <p style="margin:4px 0 10px;color:var(--muted);">Incluye macros <code>:tirads</code> en 1 clic, plantillas Word y glosario RadLex.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
+              <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Pack Individual $39 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL ACR O-RADS US v2022 -->
+  <div id="panel-orads" class="rads-panel" style="display:none;">
+    <div class="container">
+      <div class="form-col">
+        <div class="card">
+          <h2>ACR O-RADS™ US v2022 — Lesión Anexial</h2>
+          <div class="field">
+            <label for="orMeno">Estado menopáusico</label>
+            <select id="orMeno">
+              <option value="pre" selected>Premenopáusica</option>
+              <option value="post">Postmenopáusica</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="orSize">Diámetro mayor de la lesión (mm)</label>
+            <input type="number" id="orSize" value="42" min="1" max="300">
+          </div>
+          <div class="field">
+            <label for="orMorph">Morfología ecográfica</label>
+            <select id="orMorph">
+              <option value="simple" selected>Quiste simple unilocular</option>
+              <option value="benign">Lesión benigna clásica (cuerpo lúteo, dermoide, endometrioma &lt;100 mm)</option>
+              <option value="multiloc_smooth">Quiste multilocular de pared lisa (sin componente sólido)</option>
+              <option value="uniloc_solid">Quiste unilocular con componente sólido / proyección papilar</option>
+              <option value="solid">Lesión sólida (≥80 % componente sólido)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="orDoppler">Score Doppler Color (CS 1–4)</label>
+            <select id="orDoppler">
+              <option value="1" selected>CS 1 — Sin flujo detectable</option>
+              <option value="2">CS 2 — Flujo mínimo</option>
+              <option value="3">CS 3 — Flujo moderado</option>
+              <option value="4">CS 4 — Flujo marcado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="orAscites"> Presencia de ascitis o nódulos peritoneales</label>
+          </div>
+        </div>
+      </div>
+      <div class="preview-col sticky-panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;">Informe Estructurado O-RADS™ US</h2>
+            <button type="button" class="btn-primary" onclick="copyTextById('orOut')">Copiar Texto Puro</button>
+          </div>
+          <pre id="orOut"></pre>
+          <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--primary-soft);border:1px solid #99f6e4;font-size:0.86rem;">
+            <strong style="color:var(--primary);">Pack Multi-RADS V2 (O-RADS + Espanso)</strong>
+            <p style="margin:4px 0 10px;color:var(--muted);">Plantillas Word listas para gineco-radiología, macros <code>:orads</code> y licencia centro.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
+              <a data-checkout="multirads_centro" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Licencia Centro $69 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL ACR LI-RADS CT/MRI -->
+  <div id="panel-lirads" class="rads-panel" style="display:none;">
+    <div class="container">
+      <div class="form-col">
+        <div class="card">
+          <h2>ACR LI-RADS® CT/MRI — Observación Hepática</h2>
+          <div class="field">
+            <label for="liSize">Tamaño de la observación (mm)</label>
+            <input type="number" id="liSize" value="22" min="1" max="200">
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="liAphe" checked> Realce arterial no en anillo (APHE)</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="liWash" checked> Lavado no periférico (Washout)</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="liCap"> Cápsula que realza</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="liGrowth"> Crecimiento umbral (≥50 % en ≤6 meses)</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="liTiv"> Tumor definitivo en vena (LR-TIV)</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="liLrm"> Características LR-M (malignidad no específica de CHC)</label>
+          </div>
+        </div>
+      </div>
+      <div class="preview-col sticky-panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;">Informe Estructurado LI-RADS®</h2>
+            <button type="button" class="btn-primary" onclick="copyTextById('liOut')">Copiar Texto Puro</button>
+          </div>
+          <pre id="liOut"></pre>
+          <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--primary-soft);border:1px solid #99f6e4;font-size:0.86rem;">
+            <strong style="color:var(--primary);">Pack Multi-RADS V2 (LI-RADS + Top 30 TC/RM)</strong>
+            <p style="margin:4px 0 10px;color:var(--muted);">Incluye 147 plantillas BI-RADS v2025, Top 30 TC/RM/US y macros Espanso <code>:lirads</code>.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
+              <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Pack Individual $39 →</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -952,6 +1147,22 @@
           Object.entries(panels).forEach(([k, el]) => { if (el) el.style.display = (k === target) ? '' : 'none'; });
         });
       });
+
+      window.copyTextById = function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const text = el.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      };
 
       function calcTirads() {
         const sz = Number(document.getElementById('tiSize')?.value || 0);
