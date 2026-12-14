@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Constructor de Reporte Estructurado — ACR BI-RADS® v2025 (Zero-PHI)</title>
+  <title>Suite Multi-RADS Zero-PHI — BI-RADS v2025 · TI-RADS · O-RADS · LI-RADS</title>
   <meta name="description" content="Generador gratuito y offline de reportes estructurados ACR BI-RADS® v2025 (100% client-side, Zero-PHI) para mamografía digital, tomosíntesis y ultrasonido.">
   <meta property="og:title" content="Constructor ACR BI-RADS® v2025 (Zero-PHI)">
   <meta property="og:description" content="Herramienta gratuita 100% client-side para estructurar reportes mamográficos bajo los cambios ACR BI-RADS® v2025.">
@@ -250,7 +250,7 @@
   <header>
     <div class="header-inner">
       <div>
-        <h1>Constructor de Reporte Estructurado — ACR BI-RADS® v2025</h1>
+        <h1>Suite Multi-RADS Zero-PHI — Reporte Estructurado</h1>
         <p>Generador determinista para Mamografía Digital (DM), Tomosíntesis (DBT/SM) y Contrastada (CEM)</p>
       </div>
       <div class="badges">
@@ -260,7 +260,15 @@
       </div>
     </div>
   </header>
+  <nav id="radsNav" style="max-width:1200px;margin:12px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;">
+    <button type="button" class="rads-tab btn-primary" data-tab="birads">Mama · BI-RADS® v2025</button>
+    <button type="button" class="rads-tab" data-tab="tirads">Tiroides · TI-RADS™</button>
+    <button type="button" class="rads-tab" data-tab="orads">Ovario · O-RADS™ US</button>
+    <button type="button" class="rads-tab" data-tab="lirads">Hígado · LI-RADS®</button>
+  </nav>
 
+
+  <div id="panel-birads" class="rads-panel">
   <div class="toolbar">
     <div class="btn-group">
       <button type="button" id="btnDemoNormal" class="btn-accent">Ejemplo: Normal (BI-RADS 1)</button>
@@ -767,10 +775,126 @@
       buildReport();
     });
   </script>
+    </div><!-- /panel-birads -->
+
+  <div id="panel-tirads" class="rads-panel" style="display:none;max-width:1200px;margin:14px auto 24px;padding:0 16px;">
+    <div class="container" style="margin:0;padding:0;">
+      <div class="card">
+        <h2>ACR TI-RADS™ — Nódulo Tiroideo (US)</h2>
+        <div style="display:grid;gap:10px;">
+          <label>Tamaño máximo (mm): <input id="tiSize" type="number" min="1" max="120" value="14" style="width:90px;padding:4px 8px;"></label>
+          <label>Composición:
+            <select id="tiComp">
+              <option value="0|quístico o casi completamente quístico">Quístico / Espongiforme (0 pts)</option>
+              <option value="1|mixto quístico y sólido">Mixto quístico y sólido (1 pt)</option>
+              <option value="2|sólido o casi completamente sólido" selected>Sólido o casi completamente sólido (2 pts)</option>
+            </select>
+          </label>
+          <label>Ecogenicidad:
+            <select id="tiEcho">
+              <option value="0|anecoico">Anecoico (0 pts)</option>
+              <option value="1|hiperecoico o isoecoico">Hiperecoico / Isoecoico (1 pt)</option>
+              <option value="2|hipoecoico" selected>Hipoecoico (2 pts)</option>
+              <option value="3|marcadamente hipoecoico">Marcadamente hipoecoico (3 pts)</option>
+            </select>
+          </label>
+          <label>Forma:
+            <select id="tiShape">
+              <option value="0|más ancho que alto" selected>Más ancho que alto (0 pts)</option>
+              <option value="3|más alto que ancho">Más alto que ancho (3 pts)</option>
+            </select>
+          </label>
+          <label>Márgenes:
+            <select id="tiMargin">
+              <option value="0|lisos" selected>Lisos / Mal definidos (0 pts)</option>
+              <option value="2|lobulados o irregulares">Lobulados o irregulares (2 pts)</option>
+              <option value="3|extensión extratiroidea">Extensión extratiroidea (3 pts)</option>
+            </select>
+          </label>
+          <label>Focos ecogénicos:
+            <select id="tiFoci">
+              <option value="0|sin focos ecogénicos" selected>Ninguno / Artefacto cola de cometa (0 pts)</option>
+              <option value="1|macrocalcificaciones">Macrocalcificaciones (1 pt)</option>
+              <option value="2|calcificaciones periféricas en cáscara">Calcificaciones periféricas (2 pts)</option>
+              <option value="3|focos ecogénicos puntiformes">Focos ecogénicos puntiformes (3 pts)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Reporte Estructurado TI-RADS</h2>
+        <pre id="tiOut" style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
+        <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('tiOut').textContent)">Copiar Reporte TI-RADS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-orads" class="rads-panel" style="display:none;max-width:1200px;margin:14px auto 24px;padding:0 16px;">
+    <div class="container" style="margin:0;padding:0;">
+      <div class="card">
+        <h2>ACR O-RADS™ US — Lesión Anexial</h2>
+        <div style="display:grid;gap:10px;">
+          <label>Estado menopáusico:
+            <select id="orMeno">
+              <option value="pre">Premenopáusica</option>
+              <option value="post">Postmenopáusica</option>
+            </select>
+          </label>
+          <label>Tamaño máximo (mm): <input id="orSize" type="number" min="5" max="250" value="38" style="width:90px;padding:4px 8px;"></label>
+          <label>Morfología:
+            <select id="orMorph">
+              <option value="simple">Quiste unilocular simple (pared lisa, anecoico)</option>
+              <option value="benign">Lesión benigna clásica (cuerpo lúteo / dermoide / endometrioma típico)</option>
+              <option value="uniloc_solid">Unilocular con componente sólido o irregularidad</option>
+              <option value="multiloc_smooth">Multilocular liso sin componente sólido</option>
+              <option value="solid">Lesión predominantemente sólida o multilocular con componente sólido</option>
+            </select>
+          </label>
+          <label>Score Doppler Color (1–4):
+            <select id="orDoppler">
+              <option value="1">CS 1 (sin flujo)</option>
+              <option value="2">CS 2 (flujo mínimo)</option>
+              <option value="3">CS 3 (flujo moderado)</option>
+              <option value="4">CS 4 (flujo marcado)</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="orAscites"> Ascitis y/o nódulos peritoneales</label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Reporte Estructurado O-RADS US</h2>
+        <pre id="orOut" style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
+        <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('orOut').textContent)">Copiar Reporte O-RADS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-lirads" class="rads-panel" style="display:none;max-width:1200px;margin:14px auto 24px;padding:0 16px;">
+    <div class="container" style="margin:0;padding:0;">
+      <div class="card">
+        <h2>ACR LI-RADS® CT/MRI — Observación Hepática (Alto Riesgo)</h2>
+        <div style="display:grid;gap:10px;">
+          <label>Tamaño (mm): <input id="liSize" type="number" min="3" max="200" value="22" style="width:90px;padding:4px 8px;"></label>
+          <label><input type="checkbox" id="liAphe" checked> Realce arterial no en anillo (APHE)</label>
+          <label><input type="checkbox" id="liWash" checked> Lavado (washout) no periférico</label>
+          <label><input type="checkbox" id="liCap"> Cápsula que realza</label>
+          <label><input type="checkbox" id="liGrowth"> Crecimiento umbral (≥50% en ≤6 meses)</label>
+          <label><input type="checkbox" id="liTiv"> Tumor en vena (TIV)</label>
+          <label><input type="checkbox" id="liLrm"> Características targetoides / LR-M</label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Reporte Estructurado LI-RADS</h2>
+        <pre id="liOut" style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
+        <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('liOut').textContent)">Copiar Reporte LI-RADS</button>
+      </div>
+    </div>
+  </div>
+
   <section style="max-width:1200px;margin:0 auto 28px;padding:0 16px;">
     <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #134e4a;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <div>
-        <strong style="font-size:1rem;color:#0f172a;">Pack Profesional ACR BI-RADS® v2025 (Word + Macros Espanso + Tarjeta Rápida)</strong>
+        <strong style="font-size:1rem;color:#0f172a;">Pack Profesional Multi-RADS 2025–2026 (Word .docx + Macros Espanso + Tarjetas Rápidas)</strong>
         <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">3 plantillas .docx listas para dictado/Word, 25 fragmentos rápidos, macros Espanso y tarjeta de referencia rápida.</p>
       </div>
       <a id="btnProPack" href="mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20ACR%20BI-RADS%20v2025" target="_blank" rel="noopener" style="background:#134e4a;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro</a>
@@ -783,6 +907,92 @@
       const cta = document.getElementById("btnProPack");
       if (cta && PRO_PACK_URL) cta.setAttribute("href", PRO_PACK_URL);
     });
+  </script>
+
+  <script>
+    (function(){
+      const tabs = document.querySelectorAll('.rads-tab');
+      const panels = {
+        birads: document.getElementById('panel-birads'),
+        tirads: document.getElementById('panel-tirads'),
+        orads: document.getElementById('panel-orads'),
+        lirads: document.getElementById('panel-lirads'),
+      };
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabs.forEach(b => b.classList.remove('btn-primary'));
+          btn.classList.add('btn-primary');
+          Object.entries(panels).forEach(([k, el]) => { if (el) el.style.display = (k === target) ? '' : 'none'; });
+        });
+      });
+
+      function calcTirads() {
+        const sz = Number(document.getElementById('tiSize')?.value || 0);
+        const vals = ['tiComp','tiEcho','tiShape','tiMargin','tiFoci'].map(id => {
+          const [pts, txt] = (document.getElementById(id)?.value || '0|').split('|');
+          return { pts: Number(pts), txt };
+        });
+        const total = vals.reduce((a, b) => a + b.pts, 0);
+        let tr = 'TR1 (Benigno)', rec = 'No requiere PAAF ni seguimiento.';
+        if (total === 2) { tr = 'TR2 (No sospechoso)'; rec = 'No requiere PAAF.'; }
+        else if (total === 3) { tr = 'TR3 (Levemente sospechoso)'; rec = sz >= 25 ? 'PAAF recomendada (≥25 mm).' : (sz >= 15 ? 'Seguimiento ecográfico (≥15 mm).' : 'No requiere PAAF (<15 mm).'); }
+        else if (total >= 4 && total <= 6) { tr = 'TR4 (Moderadamente sospechoso)'; rec = sz >= 15 ? 'PAAF recomendada (≥15 mm).' : (sz >= 10 ? 'Seguimiento ecográfico (≥10 mm).' : 'No requiere PAAF (<10 mm).'); }
+        else if (total >= 7) { tr = 'TR5 (Altamente sospechoso)'; rec = sz >= 10 ? 'PAAF recomendada (≥10 mm).' : (sz >= 5 ? 'Seguimiento ecográfico (≥5 mm).' : 'Vigilancia según criterio clínico.'); }
+        const out = `DESCRIPCIÓN: Nódulo tiroideo de ${sz} mm, ${vals[0].txt}, ${vals[1].txt}, ${vals[2].txt}, márgenes ${vals[3].txt}, ${vals[4].txt}.
+
+PUNTUACIÓN ACR TI-RADS: ${total} puntos → ${tr}.
+RECOMENDACIÓN: ${rec}`;
+        const el = document.getElementById('tiOut'); if (el) el.textContent = out;
+      }
+
+      function calcOrads() {
+        const meno = document.getElementById('orMeno')?.value || 'pre';
+        const sz = Number(document.getElementById('orSize')?.value || 0);
+        const morph = document.getElementById('orMorph')?.value || 'simple';
+        const cs = Number(document.getElementById('orDoppler')?.value || 1);
+        const asc = !!document.getElementById('orAscites')?.checked;
+        let cat = 'O-RADS 2 (Casi seguramente benigno)', rec = 'Seguimiento o manejo conservador según tamaño/estado menopáusico.';
+        if (asc) { cat = 'O-RADS 5 (Alto riesgo de malignidad)'; rec = 'Referimiento a ginecología oncológica.'; }
+        else if (morph === 'simple' && sz <= 30 && meno === 'pre') { cat = 'O-RADS 1 (Fisiológico)'; rec = 'Folículo/cuerpo lúteo normal; no requiere seguimiento.'; }
+        else if (morph === 'simple' || morph === 'benign') { cat = sz < 100 ? 'O-RADS 2 (Casi seguramente benigno)' : 'O-RADS 3 (Bajo riesgo)'; rec = sz >= 100 ? 'Evaluación por ginecología / RM pélvica.' : 'Control ecográfico según guía O-RADS.'; }
+        else if (morph === 'multiloc_smooth') { cat = (sz < 100 && cs <= 2) ? 'O-RADS 3 (Bajo riesgo)' : 'O-RADS 4 (Riesgo intermedio)'; rec = cat.includes('4') ? 'Valoración ginecológica / RM pélvica.' : 'Seguimiento ecográfico / RM.'; }
+        else if (morph === 'uniloc_solid') { cat = 'O-RADS 4 (Riesgo intermedio)'; rec = 'Valoración ginecológica especializada / RM.'; }
+        else if (morph === 'solid') { cat = cs >= 3 ? 'O-RADS 5 (Alto riesgo de malignidad)' : 'O-RADS 4 (Riesgo intermedio)'; rec = 'Valoración por ginecología oncológica.'; }
+        const out = `DESCRIPCIÓN: Lesión anexial de ${sz} mm en paciente ${meno === 'post' ? 'postmenopáusica' : 'premenopáusica'}, morfología: ${morph}, Doppler Color CS ${cs}${asc ? ', con ascitis/implantes' : ''}.
+
+CATEGORÍA ACR O-RADS US: ${cat}.
+RECOMENDACIÓN: ${rec}`;
+        const el = document.getElementById('orOut'); if (el) el.textContent = out;
+      }
+
+      function calcLirads() {
+        const sz = Number(document.getElementById('liSize')?.value || 0);
+        const aphe = !!document.getElementById('liAphe')?.checked;
+        const wash = !!document.getElementById('liWash')?.checked;
+        const cap = !!document.getElementById('liCap')?.checked;
+        const gro = !!document.getElementById('liGrowth')?.checked;
+        const tiv = !!document.getElementById('liTiv')?.checked;
+        const lrm = !!document.getElementById('liLrm')?.checked;
+        const maj = [wash, cap, gro].filter(Boolean).length;
+        let cat = 'LR-3 (Probabilidad intermedia de CHC)';
+        if (tiv) cat = 'LR-TIV (Tumor definitivo en vena)';
+        else if (lrm) cat = 'LR-M (Probable o definitivamente maligno, no específico de CHC)';
+        else if (aphe) {
+          if ((sz >= 20 && maj >= 1) || (sz >= 10 && sz < 20 && (wash || gro) && maj >= 1 && (maj >= 2 || wash || gro))) cat = 'LR-5 (Definitivamente CHC)';
+          else if (sz >= 10) cat = 'LR-4 (Probablemente CHC)';
+        } else if (sz >= 20 && maj >= 2) { cat = 'LR-4 (Probablemente CHC)'; }
+        const out = `DESCRIPCIÓN: Observación hepática de ${sz} mm${aphe ? ', con APHE no en anillo' : ''}${wash ? ', lavado no periférico' : ''}${cap ? ', cápsula que realza' : ''}${gro ? ', crecimiento umbral' : ''}${tiv ? ', extensión tumoral venosa' : ''}.
+
+CATEGORÍA ACR LI-RADS®: ${cat}.`;
+        const el = document.getElementById('liOut'); if (el) el.textContent = out;
+      }
+
+      ['tiSize','tiComp','tiEcho','tiShape','tiMargin','tiFoci'].forEach(id => document.getElementById(id)?.addEventListener('input', calcTirads));
+      ['orMeno','orSize','orMorph','orDoppler','orAscites'].forEach(id => document.getElementById(id)?.addEventListener('input', calcOrads));
+      ['liSize','liAphe','liWash','liCap','liGrowth','liTiv','liLrm'].forEach(id => document.getElementById(id)?.addEventListener('input', calcLirads));
+      calcTirads(); calcOrads(); calcLirads();
+    })();
   </script>
 </body>
 </html>
