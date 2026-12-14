@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Constructor de Reporte Estructurado — ACR BI-RADS® v2025 (Zero-PHI)</title>
+  <meta name="description" content="Generador gratuito y offline de reportes estructurados ACR BI-RADS® v2025 (100% client-side, Zero-PHI) para mamografía digital, tomosíntesis y ultrasonido.">
+  <meta property="og:title" content="Constructor ACR BI-RADS® v2025 (Zero-PHI)">
+  <meta property="og:description" content="Herramienta gratuita 100% client-side para estructurar reportes mamográficos bajo los cambios ACR BI-RADS® v2025.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #134e4a;
+      --primary-hover: #0f3f3c;
+      --primary-soft: #f0fdfa;
+      --accent: #b45309;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 2px 0 0 0;
+      font-size: 0.85rem;
+      color: #ccfbf1;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .toolbar {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f1f5f9; border-color: #94a3b8; }
+    button.btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-accent {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    button.btn-accent:hover { background: #fef3c7; }
+    .container {
+      max-width: 1200px;
+      margin: 14px auto 32px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .field { margin-bottom: 10px; }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid #0d9488;
+      border-color: #0d9488;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-row input { width: auto; cursor: pointer; }
+    .subpanel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .hidden { display: none; }
+    .sticky-panel {
+      position: sticky;
+      top: 14px;
+    }
+    .alerts-box {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      border-left: 4px solid;
+    }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    pre#reportOutput {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Constructor de Reporte Estructurado — ACR BI-RADS® v2025</h1>
+        <p>Generador determinista para Mamografía Digital (DM), Tomosíntesis (DBT/SM) y Contrastada (CEM)</p>
+      </div>
+      <div class="badges">
+        <span class="badge">100% Client-Side</span>
+        <span class="badge">Zero-PHI</span>
+        <span class="badge">Estándar FDA #26</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button type="button" id="btnDemoNormal" class="btn-accent">Ejemplo: Normal (BI-RADS 1)</button>
+      <button type="button" id="btnDemoMasa" class="btn-accent">Ejemplo: Masa Lobulada v2025 (4B)</button>
+      <button type="button" id="btnDemoAsim" class="btn-accent">Ejemplo: Asimetría Focal Evolutiva</button>
+      <button type="button" id="btnReset">Limpiar Todo</button>
+    </div>
+    <button type="button" id="btnCopy" class="btn-primary">Copiar Informe al Portapapeles</button>
+  </div>
+
+  <div class="container">
+    <div class="form-col">
+      <div class="card">
+        <h2>1. Técnica, Lateralidad y Composición Mamaria</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="modality">Modalidad</label>
+            <select id="modality">
+              <option value="DM">Mamografía Digital (DM)</option>
+              <option value="DBT">Mamografía Digital + Tomosíntesis (DBT/SM)</option>
+              <option value="CEM">Mamografía con Contraste (CEM — LE/RC)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="laterality">Lateralidad (Estándar FDA #26)</label>
+            <select id="laterality">
+              <option value="bilateral">Bilateral (CC y OML en bipedestación)</option>
+              <option value="derecha">Unilateral Derecha (redacción singular)</option>
+              <option value="izquierda">Unilateral Izquierda (redacción singular)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="indication">Indicación</label>
+            <select id="indication">
+              <option value="Tamizaje de rutina">Tamizaje de rutina</option>
+              <option value="Evaluación diagnóstica">Evaluación diagnóstica</option>
+              <option value="Seguimiento a corto plazo">Seguimiento a corto plazo</option>
+              <option value="Masa palpable">Masa palpable (escenario clínico)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priors">Estudios Previos</label>
+            <select id="priors">
+              <option value="si">Disponibles para comparación</option>
+              <option value="no">Sin estudios previos disponibles</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="composition">Composición Mamaria (por máximo enmascaramiento focal)</label>
+          <select id="composition">
+            <option value="A">A — Casi completamente grasa</option>
+            <option value="B" selected>B — Áreas dispersas de densidad fibroglandular</option>
+            <option value="C">C — Heterogéneamente densa (puede ocultar masas pequeñas)</option>
+            <option value="D">D — Extremadamente densa (disminuye la sensibilidad)</option>
+          </select>
+        </div>
+        <div id="cemPanel" class="subpanel hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="cemBpe">CEM (RC) — Realce parenquimatoso de fondo (BPE)</label>
+              <select id="cemBpe">
+                <option value="mínimo y simétrico">Mínimo y simétrico</option>
+                <option value="leve y simétrico" selected>Leve y simétrico</option>
+                <option value="moderado y simétrico">Moderado y simétrico</option>
+                <option value="marcado y asimétrico">Marcado y asimétrico</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cemEnhance">CEM (RC) — Realce del hallazgo</label>
+              <select id="cemEnhance">
+                <option value="ninguno">Sin realce anormal en recombinadas</option>
+                <option value="leve">Realce interno leve</option>
+                <option value="moderado">Realce interno moderado heterogéneo</option>
+                <option value="marcado">Realce interno marcado</option>
+                <option value="eclipse">Signo del eclipse (quiste benigno)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Hallazgos Estructurados (Léxico Puro v2025)</h2>
+
+        <label class="check-row"><input type="checkbox" id="hasMass"> Incluir Masa (DM/DBT)</label>
+        <div id="massPanel" class="subpanel hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="massSide">Lateralidad</label>
+              <select id="massSide"><option value="derecha">Mama derecha</option><option value="izquierda">Mama izquierda</option></select>
+            </div>
+            <div class="field">
+              <label for="massClock">Posición horaria</label>
+              <input type="text" id="massClock" value="H10" placeholder="Ej. H10">
+            </div>
+            <div class="field">
+              <label for="massDepth">Profundidad OML (paralela al pectoral)</label>
+              <select id="massDepth"><option value="anterior">Tercio anterior</option><option value="medio" selected>Tercio medio</option><option value="posterior">Tercio posterior</option></select>
+            </div>
+            <div class="field">
+              <label for="massDist">Distancia al pezón (cm)</label>
+              <input type="number" id="massDist" value="4.5" step="0.5" min="0">
+            </div>
+            <div class="field">
+              <label for="massSize">Tamaño (mm)</label>
+              <input type="number" id="massSize" value="14" step="1" min="1">
+            </div>
+            <div class="field">
+              <label for="massShape">Forma (v2025)</label>
+              <select id="massShape"><option value="ovalada">Ovalada</option><option value="lobulada" selected>Lobulada (v2025)</option><option value="redondeada">Redondeada</option><option value="irregular">Irregular</option></select>
+            </div>
+            <div class="field">
+              <label for="massMargin">Margen (v2025)</label>
+              <select id="massMargin"><option value="circunscrito">Circunscrito</option><option value="oscurecido">Oscurecido</option><option value="indistinto" selected>Indistinto (absorbe microlobulado)</option><option value="espiculado">Espiculado</option></select>
+            </div>
+            <div class="field">
+              <label for="massDensity">Densidad</label>
+              <select id="massDensity"><option value="contenido graso">Contenido graso</option><option value="baja densidad">Baja densidad</option><option value="igual densidad" selected>Igual densidad</option><option value="alta densidad">Alta densidad</option></select>
+            </div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="massOneView"> Visible en una sola proyección (permitido en DBT con contorno convexo y mayor densidad central)</label>
+        </div>
+
+        <label class="check-row"><input type="checkbox" id="hasCalc"> Incluir Calcificaciones</label>
+        <div id="calcPanel" class="subpanel hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="calcType">Tipo</label>
+              <select id="calcType">
+                <option value="benigna">Típicamente benigna (v2025)</option>
+                <option value="sospechosa">Morfología sospechosa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcMorph">Morfología</label>
+              <select id="calcMorph"></select>
+            </div>
+            <div class="field">
+              <label for="calcDist">Distribución (obligatoria)</label>
+              <select id="calcDist">
+                <option value="difusa">Difusa</option>
+                <option value="regional">Regional</option>
+                <option value="agrupada" selected>Agrupada</option>
+                <option value="lineal">Lineal</option>
+                <option value="segmentaria">Segmentaria</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcSide">Lateralidad y ubicación</label>
+              <input type="text" id="calcSide" value="mama derecha, CSE, plano medio" placeholder="Ej. mama izquierda, H2">
+            </div>
+          </div>
+        </div>
+
+        <label class="check-row"><input type="checkbox" id="hasAsym"> Incluir Asimetría / Distorsión</label>
+        <div id="asymPanel" class="subpanel hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="asymType">Descriptor v2025</label>
+              <select id="asymType">
+                <option value="asimetría">Asimetría (1 vista)</option>
+                <option value="asimetría global">Asimetría global</option>
+                <option value="asimetría focal" selected>Asimetría focal</option>
+                <option value="distorsión de la arquitectura">Distorsión de la arquitectura</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="asymLoc">Ubicación</label>
+              <input type="text" id="asymLoc" value="mama izquierda, H2, plano posterior paralelo al pectoral mayor">
+            </div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="asymEvolving"> Nueva, mayor o más conspicua respecto a previos (exige biopsia si real aun con US negativo)</label>
+        </div>
+
+        <label class="check-row"><input type="checkbox" id="hasDuct"> Incluir Ducto Dilatado Solitario (estable en asintomática → BI-RADS 2)</label>
+        <label class="check-row"><input type="checkbox" id="hasNode"> Incluir Ganglio Linfático Axilar Anormal (pérdida de hilio graso / alta densidad, sin corte 3 mm)</label>
+      </div>
+
+      <div class="card">
+        <h2>3. Categorización Global y Notas Libres (Validador Zero-Jerga)</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="biradsCat">Categoría ACR BI-RADS® v2025</label>
+            <select id="biradsCat">
+              <option value="0">BI-RADS 0 — Incompleto</option>
+              <option value="1" selected>BI-RADS 1 — Negativo</option>
+              <option value="2">BI-RADS 2 — Hallazgo benigno</option>
+              <option value="3">BI-RADS 3 — Probablemente benigno</option>
+              <option value="4A">BI-RADS 4A — Baja sospecha</option>
+              <option value="4B">BI-RADS 4B — Sospecha moderada</option>
+              <option value="4C">BI-RADS 4C — Alta sospecha</option>
+              <option value="5">BI-RADS 5 — Altamente sugestivo</option>
+              <option value="6">BI-RADS 6 — Malignidad confirmada</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="customNote">Nota clínica adicional (sin PHI)</label>
+            <input type="text" id="customNote" placeholder="Ej. Correlacionar con ultrasonido dirigido">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-col sticky-panel">
+      <div class="card">
+        <h2>Auditor de Concordancia BI-RADS® v2025</h2>
+        <div id="alertsBox" class="alerts-box"></div>
+        <h2>Vista Previa del Informe Estructurado</h2>
+        <pre id="reportOutput"></pre>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Privacidad Zero-PHI:</strong> Esta aplicación funciona 100 % en tu navegador sin enviar ni almacenar datos de pacientes en ningún servidor. Herramienta de apoyo a la estandarización documental; el diagnóstico final corresponde exclusivamente al médico radiólogo firmante.
+  </footer>
+
+  <div id="toast" class="toast">Informe copiado al portapapeles</div>
+
+  <script>
+    const COMPOSITIONS = {
+      A: { bilateral: "Mamas casi completamente grasas.", unilateral: "Mama casi completamente grasa." },
+      B: { bilateral: "Áreas dispersas de densidad fibroglandular.", unilateral: "Áreas dispersas de densidad fibroglandular en la mama evaluada." },
+      C: { bilateral: "Mamas heterogéneamente densas, lo cual puede ocultar masas pequeñas.", unilateral: "Mama heterogéneamente densa, lo cual puede ocultar masas pequeñas." },
+      D: { bilateral: "Mamas extremadamente densas, lo cual disminuye la sensibilidad de la mamografía.", unilateral: "Mama extremadamente densa, lo cual disminuye la sensibilidad de la mamografía." }
+    };
+
+    const CALC_BENIGN = ["cutáneas", "vasculares", "groseras", "en barra gruesa", "redondeadas", "en anillo", "en capas / sedimentadas", "de sutura"];
+    const CALC_SUSP = ["amorfas", "groseras heterogéneas (0.5–1.0 mm)", "pleomórficas finas", "lineales finas o ramificadas"];
+
+    const CAT_MAP = {
+      "0": { title: "BI-RADS 0 — Incompleto", rec: "Se recomienda evaluación diagnóstica adicional mediante proyecciones complementarias, ultrasonido mamario dirigido y/o comparación con estudios previos." },
+      "1": { title: "BI-RADS 1 — Negativo", rec: "Control de tamizaje anual de rutina." },
+      "2": { title: "BI-RADS 2 — Hallazgo benigno", rec: "Control de tamizaje anual de rutina." },
+      "3": { title: "BI-RADS 3 — Probablemente benigno", rec: "Seguimiento imagenológico a corto plazo (6 meses) tras evaluación diagnóstica completa." },
+      "4A": { title: "BI-RADS 4A — Baja sospecha de malignidad", rec: "Se recomienda diagnóstico tisular mediante biopsia guiada por imagen y correlación radio-patológica." },
+      "4B": { title: "BI-RADS 4B — Sospecha moderada de malignidad", rec: "Se recomienda diagnóstico tisular mediante biopsia guiada por imagen y correlación radio-patológica." },
+      "4C": { title: "BI-RADS 4C — Alta sospecha de malignidad", rec: "Se recomienda diagnóstico tisular mediante biopsia guiada por imagen y correlación radio-patológica." },
+      "5": { title: "BI-RADS 5 — Altamente sugestivo de malignidad", rec: "Se recomienda diagnóstico tisular urgente y manejo oncológico oportuno." },
+      "6": { title: "BI-RADS 6 — Malignidad confirmada por biopsia", rec: "Manejo terapéutico quirúrgico o valoración de respuesta a neoadyuvancia según protocolo." }
+    };
+
+    const RETIRED = [
+      { re: /\bmicrolobulad[oa]s?\b/i, msg: "Término retirado en mamografía v2025: reemplazar 'microlobulado' por 'indistinto'." },
+      { re: /\blobular\b/i, msg: "Término retirado en v2025: usar 'lobulada' para forma de masa." },
+      { re: /\b(palomita de ma[ií]z|popcorn|distr[oó]ficas?)\b/i, msg: "Término retirado en v2025: usar calcificaciones 'groseras'." },
+      { re: /\bpuntiformes?\b/i, msg: "Término retirado en v2025: usar calcificaciones 'redondeadas'." },
+      { re: /\bleche de calcio\b/i, msg: "Término retirado en v2025: usar calcificaciones 'en capas / sedimentadas'." },
+      { re: /\basimetr[ií]a en desarrollo\b/i, msg: "Término retirado en v2025: describir como 'asimetría focal' nueva/mayor/más conspicua." },
+      { re: /\b(anecoic|hipoecoic|hiperecoic|doppler|sombra ac[uú]stica|hiperintens|hipointens|flair|t1|t2)\b/i, msg: "Fuga física de modalidad: evita términos de ultrasonido o RM dentro de un informe mamográfico." }
+    ];
+
+    function el(id) { return document.getElementById(id); }
+
+    function populateCalcMorph() {
+      const sel = el("calcMorph");
+      const list = el("calcType").value === "benigna" ? CALC_BENIGN : CALC_SUSP;
+      const prev = sel.value;
+      sel.innerHTML = list.map(v => `<option value="${v}">${v}</option>`).join("");
+      if (list.includes(prev)) sel.value = prev;
+    }
+
+    function syncVisibility() {
+      el("cemPanel").classList.toggle("hidden", el("modality").value !== "CEM");
+      el("massPanel").classList.toggle("hidden", !el("hasMass").checked);
+      el("calcPanel").classList.toggle("hidden", !el("hasCalc").checked);
+      el("asymPanel").classList.toggle("hidden", !el("hasAsym").checked);
+    }
+
+    function buildReport() {
+      syncVisibility();
+      const mod = el("modality").value;
+      const lat = el("laterality").value;
+      const isUni = lat !== "bilateral";
+      const ind = el("indication").value;
+      const priors = el("priors").value === "si";
+      const compKey = el("composition").value;
+      const compText = isUni ? COMPOSITIONS[compKey].unilateral : COMPOSITIONS[compKey].bilateral;
+
+      const modTitle = mod === "DM" ? "MAMOGRAFÍA DIGITAL" : mod === "DBT" ? "MAMOGRAFÍA DIGITAL CON TOMOSÍNTESIS (DBT/SM)" : "MAMOGRAFÍA CON CONTRASTE (CEM — LE/RC)";
+      const latLabel = lat === "bilateral" ? "Bilateral (proyecciones CC y OML en bipedestación)" : `Unilateral ${lat} (proyecciones CC y OML en bipedestación — Estándar FDA #26)`;
+
+      const findings = [];
+      let hasBenignOnly = false;
+      let hasSuspicious = false;
+
+      findings.push(isUni
+        ? `Piel y complejo areola-pezón de la mama ${lat} sin engrosamiento ni retracción.`
+        : "Piel y complejos areola-pezón bilaterales sin engrosamiento ni retracción.");
+
+      if (el("hasMass").checked) {
+        const oneView = el("massOneView").checked ? " Visible en una sola proyección (DBT) con contorno convexo definido y mayor densidad central." : "";
+        findings.push(`Masa en mama ${el("massSide").value}, posición horaria ${el("massClock").value || "[H]"}, tercio ${el("massDepth").value} en proyección OML trazado paralelo al músculo pectoral mayor, a ${el("massDist").value || "[X]"} cm del pezón, de ${el("massSize").value || "[X]"} mm, forma ${el("massShape").value}, margen ${el("massMargin").value} y ${el("massDensity").value}.${oneView}`);
+        if (el("massMargin").value === "espiculado" || el("massMargin").value === "indistinto" || el("massShape").value === "irregular") hasSuspicious = true;
+        else hasBenignOnly = true;
+      }
+
+      if (el("hasCalc").checked) {
+        const cType = el("calcType").value;
+        const cMorph = el("calcMorph").value;
+        const cDist = el("calcDist").value;
+        const cSide = el("calcSide").value || "[ubicación]";
+        if (cType === "benigna") {
+          findings.push(`Calcificaciones ${cMorph} de distribución ${cDist} en ${cSide}, de aspecto típicamente benigno.`);
+          hasBenignOnly = true;
+        } else {
+          findings.push(`Microcalcificaciones ${cMorph} de distribución ${cDist} en ${cSide}.`);
+          hasSuspicious = true;
+        }
+      }
+
+      if (el("hasAsym").checked) {
+        const aType = el("asymType").value;
+        const aLoc = el("asymLoc").value || "[ubicación]";
+        const evol = el("asymEvolving").checked ? ", nueva/más conspicua respecto a estudios previos" : "";
+        findings.push(`${aType.charAt(0).toUpperCase() + aType.slice(1)} en ${aLoc}${evol}.`);
+        if (el("asymEvolving").checked || aType === "distorsión de la arquitectura") hasSuspicious = true;
+      }
+
+      if (el("hasDuct").checked) {
+        findings.push("Ducto dilatado solitario retroareolar aislado, estable frente a estudios previos, sin rasgos sospechosos asociados.");
+        hasBenignOnly = true;
+      }
+
+      if (el("hasNode").checked) {
+        findings.push("Ganglio linfático axilar aumentado de densidad con pérdida del hilio graso y contorno no reniforme (evaluación morfológica mamográfica sin corte cortical sonográfico de 3 mm); correlacionar con antecedente vacunal reciente.");
+        hasSuspicious = true;
+      } else {
+        findings.push(isUni ? "Región axilar sin adenopatías sospechosas." : "Regiones axilares bilaterales sin adenopatías sospechosas.");
+      }
+
+      if (mod === "CEM") {
+        const enh = el("cemEnhance").value;
+        const enhTxt = enh === "ninguno" ? "sin áreas de realce sospechoso." : enh === "eclipse" ? "con signo del eclipse en la lesión descrita (hallazgo quístico benigno)." : `con realce interno ${enh} en correlación con el hallazgo en baja energía.`;
+        findings.push(`Imágenes recombinadas (RC): Realce parenquimatoso de fondo (BPE) ${el("cemBpe").value}, ${enhTxt}`);
+      }
+
+      if (!el("hasMass").checked && !el("hasCalc").checked && !el("hasAsym").checked && !el("hasDuct").checked && !el("hasNode").checked) {
+        findings.push("Parénquima fibroglandular sin masas dominantes, distorsión de la arquitectura ni microcalcificaciones sospechosas.");
+      }
+
+      const cat = el("biradsCat").value;
+      const catInfo = CAT_MAP[cat];
+      const customNote = el("customNote").value.trim();
+
+      let recText = catInfo.rec;
+      if (ind === "Masa palpable" && (cat === "1" || cat === "2")) {
+        recText += " Escenario discordante (masa palpable con estudio negativo): se mantiene categoría imagenológica y se recomienda evaluación clínica/quirúrgica dirigida.";
+      }
+      if (customNote) recText += ` ${customNote}`;
+
+      const report = [
+        `INFORME DE ${modTitle}`,
+        `Estándar ACR BI-RADS® v2025`,
+        ``,
+        `TÉCNICA: ${latLabel}.`,
+        `INDICACIÓN: ${ind}.`,
+        `ESTUDIOS PREVIOS: ${priors ? "Disponibles para comparación." : "Ninguno disponible."}`,
+        ``,
+        `COMPOSICIÓN MAMARIA:`,
+        `Categoría ${compKey} — ${compText}`,
+        ``,
+        `HALLAZGOS:`,
+        ...findings.map(f => `- ${f}`),
+        ``,
+        `IMPRESIÓN DIAGNÓSTICA:`,
+        `Categoría ACR BI-RADS® v2025: ${catInfo.title}.`,
+        ``,
+        `RECOMENDACIONES:`,
+        recText
+      ].join("\n");
+
+      el("reportOutput").textContent = report;
+
+      // Concordance Guardrails
+      const alerts = [];
+      if (cat === "1" && (hasBenignOnly || hasSuspicious)) {
+        alerts.push({ level: "danger", text: "Incongruencia BI-RADS 1: Se describieron hallazgos en el informe. Usa BI-RADS 2 para hallazgos benignos o BI-RADS 0/4/5 según sospecha." });
+      }
+      if (cat === "3" && !priors) {
+        alerts.push({ level: "warn", text: "Guardrail BI-RADS 3: Verifica evaluación diagnóstica completa e intenta comparar con estudios previos antes de asignar seguimiento a 6 meses." });
+      }
+      if (cat === "3" && ind === "Tamizaje de rutina") {
+        alerts.push({ level: "danger", text: "Prohibido BI-RADS 3 directo en tamizaje: Asigna BI-RADS 0 para completar evaluación diagnóstica primero." });
+      }
+      if (el("hasAsym").checked && el("asymEvolving").checked && !["4A", "4B", "4C", "5"].includes(cat)) {
+        alerts.push({ level: "danger", text: "Alerta v2025: Una asimetría focal nueva/evolutiva real exige biopsia (BI-RADS 4) incluso si el ultrasonido dirigido es negativo." });
+      }
+      if (mod === "CEM" && el("hasCalc").checked && el("calcType").value === "sospechosa" && el("cemEnhance").value === "ninguno" && !["4A", "4B", "4C", "5"].includes(cat)) {
+        alerts.push({ level: "danger", text: "Alerta CEM v2025: Microcalcificaciones sospechosas en baja energía (LE) sin realce en recombinadas (RC) mantienen indicación de biopsia." });
+      }
+      if ((compKey === "C" || compKey === "D") && cat === "1") {
+        alerts.push({ level: "warn", text: `Recordatorio de densidad ${compKey}: El tejido denso reduce la sensibilidad mamográfica; considerar complemento ecográfico según riesgo individual.` });
+      }
+      for (const rule of RETIRED) {
+        if (rule.re.test(customNote)) {
+          alerts.push({ level: "danger", text: rule.msg });
+        }
+      }
+      if (alerts.length === 0) {
+        alerts.push({ level: "ok", text: "Concordancia ACR BI-RADS® v2025 verificada: léxico puro, categoría y conducta alineados sin conflictos." });
+      }
+
+      el("alertsBox").innerHTML = alerts.map(a => `<div class="alert alert-${a.level}">${a.text}</div>`).join("");
+    }
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyReport() {
+      const text = el("reportOutput").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Informe copiado al portapapeles")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Informe copiado al portapapeles"); } catch (e) { showToast("Selecciona y copia el texto manualmente"); }
+      document.body.removeChild(ta);
+    }
+
+    function resetAll() {
+      el("modality").value = "DM";
+      el("laterality").value = "bilateral";
+      el("indication").value = "Tamizaje de rutina";
+      el("priors").value = "si";
+      el("composition").value = "B";
+      el("hasMass").checked = false;
+      el("hasCalc").checked = false;
+      el("hasAsym").checked = false;
+      el("hasDuct").checked = false;
+      el("hasNode").checked = false;
+      el("massOneView").checked = false;
+      el("asymEvolving").checked = false;
+      el("biradsCat").value = "1";
+      el("customNote").value = "";
+      populateCalcMorph();
+      buildReport();
+    }
+
+    function loadDemoNormal() {
+      resetAll();
+      el("composition").value = "B";
+      el("biradsCat").value = "1";
+      buildReport();
+      showToast("Cargado: Caso Normal BI-RADS 1");
+    }
+
+    function loadDemoMasa() {
+      resetAll();
+      el("modality").value = "DBT";
+      el("indication").value = "Evaluación diagnóstica";
+      el("composition").value = "C";
+      el("hasMass").checked = true;
+      el("massSide").value = "derecha";
+      el("massClock").value = "H10";
+      el("massDepth").value = "medio";
+      el("massDist").value = "4.5";
+      el("massSize").value = "16";
+      el("massShape").value = "lobulada";
+      el("massMargin").value = "indistinto";
+      el("massDensity").value = "alta densidad";
+      el("biradsCat").value = "4B";
+      buildReport();
+      showToast("Cargado: Masa Lobulada v2025 (BI-RADS 4B)");
+    }
+
+    function loadDemoAsim() {
+      resetAll();
+      el("modality").value = "DM";
+      el("indication").value = "Evaluación diagnóstica";
+      el("composition").value = "B";
+      el("hasAsym").checked = true;
+      el("asymType").value = "asimetría focal";
+      el("asymEvolving").checked = true;
+      el("biradsCat").value = "4A";
+      buildReport();
+      showToast("Cargado: Asimetría Focal Evolutiva v2025");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateCalcMorph();
+      el("calcType").addEventListener("change", () => { populateCalcMorph(); buildReport(); });
+      document.querySelectorAll("select, input").forEach(node => {
+        node.addEventListener("input", buildReport);
+        node.addEventListener("change", buildReport);
+      });
+      el("btnCopy").addEventListener("click", copyReport);
+      el("btnReset").addEventListener("click", () => { resetAll(); showToast("Formulario reiniciado"); });
+      el("btnDemoNormal").addEventListener("click", loadDemoNormal);
+      el("btnDemoMasa").addEventListener("click", loadDemoMasa);
+      el("btnDemoAsim").addEventListener("click", loadDemoAsim);
+      buildReport();
+    });
+  </script>
+  <section style="max-width:1200px;margin:0 auto 28px;padding:0 16px;">
+    <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #134e4a;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div>
+        <strong style="font-size:1rem;color:#0f172a;">Pack Profesional ACR BI-RADS® v2025 (Word + Macros Espanso + Tarjeta Rápida)</strong>
+        <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">3 plantillas .docx listas para dictado/Word, 25 fragmentos rápidos, macros Espanso y tarjeta de referencia rápida.</p>
+      </div>
+      <a id="btnProPack" href="mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20ACR%20BI-RADS%20v2025" target="_blank" rel="noopener" style="background:#134e4a;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro</a>
+    </div>
+  </section>
+
+  <script>
+    const PRO_PACK_URL = "mailto:juan.e.vr@gmail.com?subject=Pack%20Profesional%20ACR%20BI-RADS%20v2025";
+    document.addEventListener("DOMContentLoaded", () => {
+      const cta = document.getElementById("btnProPack");
+      if (cta && PRO_PACK_URL) cta.setAttribute("href", PRO_PACK_URL);
+    });
+  </script>
+</body>
+</html>

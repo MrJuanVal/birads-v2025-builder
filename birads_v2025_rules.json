@@ -1,0 +1,120 @@
+{
+  "version": "ACR BI-RADS v2025 (Edición 2026)",
+  "zero_phi": true,
+  "compositions": {
+    "A": {
+      "bilateral": "Mamas casi completamente grasas.",
+      "unilateral": "Mama casi completamente grasa."
+    },
+    "B": {
+      "bilateral": "Áreas dispersas de densidad fibroglandular.",
+      "unilateral": "Áreas dispersas de densidad fibroglandular en la mama evaluada."
+    },
+    "C": {
+      "bilateral": "Mamas heterogéneamente densas, lo cual puede ocultar masas pequeñas.",
+      "unilateral": "Mama heterogéneamente densa, lo cual puede ocultar masas pequeñas."
+    },
+    "D": {
+      "bilateral": "Mamas extremadamente densas, lo cual disminuye la sensibilidad de la mamografía.",
+      "unilateral": "Mama extremadamente densa, lo cual disminuye la sensibilidad de la mamografía."
+    }
+  },
+  "mass": {
+    "shapes": [
+      "ovalada",
+      "lobulada",
+      "redondeada",
+      "irregular"
+    ],
+    "margins": [
+      "circunscrito",
+      "oscurecido",
+      "indistinto",
+      "espiculado"
+    ],
+    "densities": [
+      "contenido graso",
+      "baja densidad",
+      "igual densidad",
+      "alta densidad"
+    ]
+  },
+  "calcifications": {
+    "benign": [
+      "cutáneas",
+      "vasculares",
+      "groseras",
+      "en barra gruesa",
+      "redondeadas",
+      "en anillo",
+      "en capas / sedimentadas",
+      "de sutura"
+    ],
+    "suspicious": [
+      "amorfas",
+      "groseras heterogéneas (0.5–1.0 mm)",
+      "pleomórficas finas",
+      "lineales finas o ramificadas"
+    ],
+    "distributions": [
+      "difusa",
+      "regional",
+      "agrupada",
+      "lineal",
+      "segmentaria"
+    ]
+  },
+  "asymmetries": [
+    "asimetría (1 vista)",
+    "asimetría global",
+    "asimetría focal"
+  ],
+  "categories": {
+    "0": {
+      "label": "BI-RADS 0 — Incompleto",
+      "management": "Evaluación adicional con proyecciones complementarias, ultrasonido dirigido y/o comparación con estudios previos."
+    },
+    "1": {
+      "label": "BI-RADS 1 — Negativo",
+      "management": "Tamizaje anual de rutina."
+    },
+    "2": {
+      "label": "BI-RADS 2 — Hallazgo benigno",
+      "management": "Tamizaje anual de rutina."
+    },
+    "3": {
+      "label": "BI-RADS 3 — Probablemente benigno",
+      "management": "Control imagenológico a corto plazo (6 meses) tras evaluación diagnóstica completa y comparación con previos."
+    },
+    "4A": {
+      "label": "BI-RADS 4A — Baja sospecha de malignidad (>2% a ≤10%)",
+      "management": "Diagnóstico tisular (biopsia guiada por imagen)."
+    },
+    "4B": {
+      "label": "BI-RADS 4B — Sospecha moderada de malignidad (>10% a ≤50%)",
+      "management": "Diagnóstico tisular (biopsia guiada por imagen)."
+    },
+    "4C": {
+      "label": "BI-RADS 4C — Alta sospecha de malignidad (>50% a <95%)",
+      "management": "Diagnóstico tisular (biopsia guiada por imagen)."
+    },
+    "5": {
+      "label": "BI-RADS 5 — Altamente sugestivo de malignidad (≥95%)",
+      "management": "Diagnóstico tisular y manejo oncológico oportuno."
+    },
+    "6": {
+      "label": "BI-RADS 6 — Malignidad confirmada por biopsia",
+      "management": "Escisión quirúrgica o evaluación de respuesta a terapia neoadyuvante según protocolo."
+    }
+  },
+  "retired_terms_guardrail": {
+    "microlobulado": "En mamografía v2025 usar 'indistinto'.",
+    "lobular": "En mamografía v2025 usar 'lobulada'.",
+    "palomita de maíz": "Usar 'groseras'.",
+    "popcorn": "Usar 'groseras'.",
+    "distróficas": "Usar 'groseras'.",
+    "puntiformes": "Usar 'redondeadas'.",
+    "leche de calcio": "Usar 'en capas / sedimentadas'.",
+    "asimetría en desarrollo": "Usar 'asimetría focal' indicando si es nueva, mayor o más conspicua."
+  }
+}
