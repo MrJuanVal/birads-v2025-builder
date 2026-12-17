@@ -72,7 +72,7 @@
   "categories": {
     "0": {
       "label": "BI-RADS 0 — Incompleto",
-      "management": "Evaluación adicional con proyecciones complementarias, ultrasonido dirigido y/o comparación con estudios previos."
+      "management": "Evaluación adicional con proyecciones complementarias, ultrasonido dirigido (0A) y/o comparación con estudios previos (0B)."
     },
     "1": {
       "label": "BI-RADS 1 — Negativo",
@@ -104,7 +104,7 @@
     },
     "6": {
       "label": "BI-RADS 6 — Malignidad confirmada por biopsia",
-      "management": "Escisión quirúrgica o evaluación de respuesta a terapia neoadyuvante según protocolo."
+      "management": "Escisión quirúrgica o evaluación de respuesta a terapia neoadyuvante según protocolo. En RM mamaria v2025, si la lesión conocida mide ≤ 2 cm y no modifica conducta, consignar explícitamente estabilidad/no cambio de manejo."
     }
   },
   "retired_terms_guardrail": {

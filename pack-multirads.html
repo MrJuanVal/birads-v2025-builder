@@ -54,8 +54,8 @@
   <header>
     <div class="wrap header-inner">
       <div>
-        <h1>Pack Profesional Multi-RADS V2 (2025–2026)</h1>
-        <p>147 plantillas BI-RADS v2025 · TI-RADS / O-RADS / LI-RADS · Top 30 TC/RM/US · Glosario RadLex · Auto-instalador Espanso 1-clic</p>
+        <h1>Pack Profesional Multi-RADS V2.1 (2025–2026)</h1>
+        <p>147 plantillas BI-RADS v2025 (incl. CEM y Cat. 0A/0B · Cat. 6 RM ≤ 2 cm) · TI-RADS / O-RADS / LI-RADS · Top 30 TC/RM/US · Glosario RadLex · Auto-instalador Espanso 1-clic</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="nav-btn" href="index.html">← Calculadora Gratuita</a>
@@ -70,6 +70,7 @@
       <p style="margin:0 0 14px;color:var(--muted);">Escribe 6 caracteres y expande un informe RadLex completo en &lt;0.1 s dentro de Word, Google Docs o tu RIS:</p>
       <div class="pill-row">
         <button class="pill active" onclick="showMacro('birads', this)">:birads25</button>
+        <button class="pill" onclick="showMacro('cem', this)">:cem</button>
         <button class="pill" onclick="showMacro('tirads', this)">:tirads</button>
         <button class="pill" onclick="showMacro('orads', this)">:orads</button>
         <button class="pill" onclick="showMacro('lirads', this)">:lirads</button>
@@ -90,10 +91,10 @@
       </article>
 
       <article class="card" style="border:2px solid var(--primary);">
-        <h3 style="margin:0 0 6px;color:var(--primary);">Pack Multi-RADS V2 Individual</h3>
+        <h3 style="margin:0 0 6px;color:var(--primary);">Pack Multi-RADS V2.1 Individual</h3>
         <div class="price">US$ 39</div>
         <ul>
-          <li><strong>147 plantillas BI-RADS v2025</strong> + <strong>TI-RADS, O-RADS US y LI-RADS</strong>.</li>
+          <li><strong>147 plantillas BI-RADS v2025</strong> (incl. <strong>CEM</strong>, Cat. 0A/0B y Cat. 6 RM ≤ 2 cm) + <strong>TI-RADS, O-RADS US y LI-RADS</strong>.</li>
           <li><strong>Top 30 TC / RM / US</strong> + <strong>Glosario RadLex</strong> en español.</li>
           <li><strong>Auto-instalador Espanso 1-clic</strong> (.yml) + tabla <strong>RIS (.csv)</strong>.</li>
           <li>Licencia individual vitalicia + actualizaciones 2026.</li>
@@ -114,7 +115,7 @@
     </section>
 
     <section class="card" style="background:var(--primary-soft);border-color:#99f6e4;">
-      <strong>Preguntas Frecuentes:</strong> Compatible con Microsoft Word (Windows/Mac), LibreOffice y cualquier RIS/dictado. Funciona 100% sin internet (Zero-PHI). Herramienta de productividad documental; el médico firmante valida el informe final.
+      <strong>Evidencia LATAM &amp; Preguntas Frecuentes:</strong> En Latinoamérica, el <strong>74.6&nbsp;% de los radiólogos</strong> y el <strong>84.1&nbsp;% de los médicos referentes</strong> prefieren reportes estructurados (SciELO 2026). Compatible con Microsoft Word (Windows/Mac), LibreOffice y cualquier RIS/dictado. Funciona 100% sin internet (Zero-PHI). Herramienta de productividad documental; el médico firmante valida el informe final.
     </section>
   </main>
 
@@ -122,7 +123,8 @@
 
   <script>
     const MACROS = {
-      birads: "CATEGORÍA ACR BI-RADS v2025: [1/2/3/4A/4B/4C/5/6]. Conducta: [Control anual / Seguimiento 6 meses / Biopsia].",
+      birads: "CATEGORÍA ACR BI-RADS v2025: [0A/0B/1/2/3/4A/4B/4C/5/6]. Conducta: [Proyecciones/Previos / Control anual / Seguimiento 6 meses / Biopsia].",
+      cem: "MAMOGRAFÍA CONTRASTADA (CEM · BI-RADS v2025): BPE [mínimo/leve/moderado/marcado]. Realce en imagen recombinada [Ausente / Masa / No masa]. Categoría BI-RADS [1-6].",
       tirads: "ACR TI-RADS: Composición [___], Ecogenicidad [___], Forma [___], Margen [___], Focos [___]. Total: [___] pts -> TR[1-5].",
       orads: "ACR O-RADS US: Lesión [___] de [___] mm, Doppler Score [1-4]. Categoría O-RADS [0-5].",
       lirads: "ACR LI-RADS: Segmento [___], [___] mm. APHE [Sí/No], Lavado [Sí/No], Cápsula [Sí/No]. Categoría LR-[1-5/M/TIV]."
