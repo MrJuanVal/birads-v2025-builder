@@ -9,6 +9,8 @@
   <meta property="og:description" content="Herramienta gratuita 100% client-side para estructurar reportes mamográficos bajo los cambios ACR BI-RADS® v2025.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://mrjuanval.github.io/birads-v2025-builder/">
+  <link rel="alternate" hreflang="es" href="https://mrjuanval.github.io/birads-v2025-builder/">
+  <link rel="alternate" hreflang="en" href="https://mrjuanval.github.io/birads-v2025-builder/en/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -258,7 +260,7 @@
   </style>
 </head>
 <body>
-  <div style="background:#0B1315;color:#F7F6F2;padding:6px 20px;font-size:0.78rem;letter-spacing:0.04em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1E293B;"><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#B45309" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#F7F6F2"/></svg>BOHITÍO · Clinical AI &amp; Imaging Informatics</span><span style="color:#CBD5E1;">Dr. Juan Valdez, MD · Zero-PHI</span></div>
+  <div style="background:#0B1315;color:#F7F6F2;padding:6px 20px;font-size:0.78rem;letter-spacing:0.04em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1E293B;"><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#B45309" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#F7F6F2"/></svg>BOHITÍO · Clinical AI &amp; Imaging Informatics</span><span style="color:#CBD5E1;">Educational / Research &amp; Workflow Prototype — Not a Medical Device · Zero-PHI · <a href="en/index.html" style="color:#FDE68A;font-weight:700;text-decoration:underline;">English (/en/)</a></span></div>
   <header>
     <div class="header-inner">
       <div>
@@ -302,7 +304,7 @@
             <select id="modality">
               <option value="DM">Mamografía Digital (DM)</option>
               <option value="DBT">Mamografía Digital + Tomosíntesis (DBT/SM)</option>
-              <option value="CEM">Mamografía con Contraste (CEM — LE/RC)</option>
+              <option value="CEM_PRO">🔒 Mamografía con Contraste (CEM v2025 — Exclusivo Pack Pro)</option>
             </select>
           </div>
           <div class="field">
@@ -338,6 +340,10 @@
             <option value="C">C — Heterogéneamente densa (puede ocultar masas pequeñas)</option>
             <option value="D">D — Extremadamente densa (disminuye la sensibilidad)</option>
           </select>
+        </div>
+                <div id="proGateBanner" style="margin-top:12px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;font-size:0.86rem;color:#78350f;">
+          <strong>🔒 Funciones Avanzadas Pro (CEM v2025 · Correlación Multimodal MG+US+RM · Multi-Nódulo 1–3):</strong>
+          Esta calculadora abierta evalúa <strong>1 lesión individual en navegador</strong> como demostrador rápido Zero-PHI. Las 147 plantillas Word (<code>.docx</code>), CEM v2025 completo, Top 30 TC/RM/US, macros offline <code>Espanso</code> 1-clic y glosario RadLex (1,258 términos) pertenecen a <strong>Bohitío Pro</strong> (<a href="pack-multirads.html" style="color:#0f4c45;font-weight:700;">US$ 59 Mama / US$ 129 Suite Completa · Cupón LATAM40 -40% / RESIDENT35 -35% →</a>).
         </div>
         <div id="cemPanel" class="subpanel hidden">
           <div class="grid-2">
@@ -496,8 +502,8 @@
           <strong style="color:var(--primary);">¿Reportas en Word, RIS o dictado?</strong>
           <p style="margin:4px 0 10px;color:var(--muted);">Descarga el <strong>Pack Multi-RADS V2</strong> (147 plantillas BI-RADS v2025 + TI-RADS/O-RADS/LI-RADS + Espanso 1-clic).</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
-            <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Pack Individual $39 →</a>
+            <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Tiers Pro ($59 / $129 / Pago RD) →</a>
+            <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Suite Pro US$ 129 (LATAM40 -40%) →</a>
           </div>
         </div>
       </div>
@@ -571,8 +577,8 @@
             <strong style="color:var(--primary);">Pack Multi-RADS V2 (TI-RADS + Espanso)</strong>
             <p style="margin:4px 0 10px;color:var(--muted);">Incluye macros <code>:tirads</code> en 1 clic, plantillas Word y glosario RadLex.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
-              <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Pack Individual $39 →</a>
+              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Tiers Pro ($59 / $129 / Pago RD) →</a>
+              <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Suite Pro US$ 129 (LATAM40 -40%) →</a>
             </div>
           </div>
         </div>
@@ -632,8 +638,8 @@
             <strong style="color:var(--primary);">Pack Multi-RADS V2 (O-RADS + Espanso)</strong>
             <p style="margin:4px 0 10px;color:var(--muted);">Plantillas Word listas para gineco-radiología, macros <code>:orads</code> y licencia centro.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
-              <a data-checkout="multirads_centro" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Licencia Centro $69 →</a>
+              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Tiers Pro ($59 / $129 / Pago RD) →</a>
+              <a data-checkout="multirads_centro" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Centro 5 Seats US$ 349 →</a>
             </div>
           </div>
         </div>
@@ -682,8 +688,8 @@
             <strong style="color:var(--primary);">Pack Multi-RADS V2 (LI-RADS + Top 30 TC/RM)</strong>
             <p style="margin:4px 0 10px;color:var(--muted);">Incluye 147 plantillas BI-RADS v2025, Top 30 TC/RM/US y macros Espanso <code>:lirads</code>.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Pack ($39 / $69 / $19) →</a>
-              <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Pack Individual $39 →</a>
+              <a href="pack-multirads.html" style="padding:7px 12px;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Ver Tiers Pro ($59 / $129 / Pago RD) →</a>
+              <a data-checkout="multirads_individual" href="#" style="padding:7px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:0.82rem;">Suite Pro US$ 129 (LATAM40 -40%) →</a>
             </div>
           </div>
         </div>
@@ -692,7 +698,7 @@
   </div>
 
   <footer>
-    <strong>Privacidad Zero-PHI:</strong> Esta aplicación funciona 100 % en tu navegador sin enviar ni almacenar datos de pacientes en ningún servidor. Herramienta de apoyo a la estandarización documental; el diagnóstico final corresponde exclusivamente al médico radiólogo firmante.
+    <strong>Educational / Research &amp; Workflow Prototype — Not a Medical Device · Privacidad Zero-PHI:</strong> Esta aplicación funciona 100 % en tu navegador sin enviar ni almacenar datos de pacientes en ningún servidor. Herramienta de apoyo a la estandarización documental; el diagnóstico final corresponde exclusivamente al médico radiólogo firmante.
   </footer>
 
   <div id="toast" class="toast">Informe copiado al portapapeles</div>
@@ -741,7 +747,8 @@
     }
 
     function syncVisibility() {
-      el("cemPanel").classList.toggle("hidden", el("modality").value !== "CEM");
+      if (el("modality").value === "CEM_PRO") { el("modality").value = "DBT"; window.location.href = "pack-multirads.html"; return; }
+      el("cemPanel").classList.add("hidden");
       el("massPanel").classList.toggle("hidden", !el("hasMass").checked);
       el("calcPanel").classList.toggle("hidden", !el("hasCalc").checked);
       el("asymPanel").classList.toggle("hidden", !el("hasAsym").checked);
@@ -983,131 +990,15 @@
       buildReport();
     });
   </script>
-    </div><!-- /panel-birads -->
-
-  <div id="panel-tirads" class="rads-panel" style="display:none;max-width:1200px;margin:14px auto 24px;padding:0 16px;">
-    <div class="container" style="margin:0;padding:0;">
-      <div class="card">
-        <h2>ACR TI-RADS™ — Nódulo Tiroideo (US)</h2>
-        <div style="display:grid;gap:10px;">
-          <label>Tamaño máximo (mm): <input id="tiSize" type="number" min="1" max="120" value="14" style="width:90px;padding:4px 8px;"></label>
-          <label>Composición:
-            <select id="tiComp">
-              <option value="0|quístico o casi completamente quístico">Quístico / Espongiforme (0 pts)</option>
-              <option value="1|mixto quístico y sólido">Mixto quístico y sólido (1 pt)</option>
-              <option value="2|sólido o casi completamente sólido" selected>Sólido o casi completamente sólido (2 pts)</option>
-            </select>
-          </label>
-          <label>Ecogenicidad:
-            <select id="tiEcho">
-              <option value="0|anecoico">Anecoico (0 pts)</option>
-              <option value="1|hiperecoico o isoecoico">Hiperecoico / Isoecoico (1 pt)</option>
-              <option value="2|hipoecoico" selected>Hipoecoico (2 pts)</option>
-              <option value="3|marcadamente hipoecoico">Marcadamente hipoecoico (3 pts)</option>
-            </select>
-          </label>
-          <label>Forma:
-            <select id="tiShape">
-              <option value="0|más ancho que alto" selected>Más ancho que alto (0 pts)</option>
-              <option value="3|más alto que ancho">Más alto que ancho (3 pts)</option>
-            </select>
-          </label>
-          <label>Márgenes:
-            <select id="tiMargin">
-              <option value="0|lisos" selected>Lisos / Mal definidos (0 pts)</option>
-              <option value="2|lobulados o irregulares">Lobulados o irregulares (2 pts)</option>
-              <option value="3|extensión extratiroidea">Extensión extratiroidea (3 pts)</option>
-            </select>
-          </label>
-          <label>Focos ecogénicos:
-            <select id="tiFoci">
-              <option value="0|sin focos ecogénicos" selected>Ninguno / Artefacto cola de cometa (0 pts)</option>
-              <option value="1|macrocalcificaciones">Macrocalcificaciones (1 pt)</option>
-              <option value="2|calcificaciones periféricas en cáscara">Calcificaciones periféricas (2 pts)</option>
-              <option value="3|focos ecogénicos puntiformes">Focos ecogénicos puntiformes (3 pts)</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Reporte Estructurado TI-RADS</h2>
-        <pre id="tiOut" style="white-space:pre-wrap;font-family:inherit;background:#f7f6f2;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
-        <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('tiOut').textContent)">Copiar Reporte TI-RADS</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="panel-orads" class="rads-panel" style="display:none;max-width:1200px;margin:14px auto 24px;padding:0 16px;">
-    <div class="container" style="margin:0;padding:0;">
-      <div class="card">
-        <h2>ACR O-RADS™ US — Lesión Anexial</h2>
-        <div style="display:grid;gap:10px;">
-          <label>Estado menopáusico:
-            <select id="orMeno">
-              <option value="pre">Premenopáusica</option>
-              <option value="post">Postmenopáusica</option>
-            </select>
-          </label>
-          <label>Tamaño máximo (mm): <input id="orSize" type="number" min="5" max="250" value="38" style="width:90px;padding:4px 8px;"></label>
-          <label>Morfología:
-            <select id="orMorph">
-              <option value="simple">Quiste unilocular simple (pared lisa, anecoico)</option>
-              <option value="benign">Lesión benigna clásica (cuerpo lúteo / dermoide / endometrioma típico)</option>
-              <option value="uniloc_solid">Unilocular con componente sólido o irregularidad</option>
-              <option value="multiloc_smooth">Multilocular liso sin componente sólido</option>
-              <option value="solid">Lesión predominantemente sólida o multilocular con componente sólido</option>
-            </select>
-          </label>
-          <label>Score Doppler Color (1–4):
-            <select id="orDoppler">
-              <option value="1">CS 1 (sin flujo)</option>
-              <option value="2">CS 2 (flujo mínimo)</option>
-              <option value="3">CS 3 (flujo moderado)</option>
-              <option value="4">CS 4 (flujo marcado)</option>
-            </select>
-          </label>
-          <label><input type="checkbox" id="orAscites"> Ascitis y/o nódulos peritoneales</label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Reporte Estructurado O-RADS US</h2>
-        <pre id="orOut" style="white-space:pre-wrap;font-family:inherit;background:#f7f6f2;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
-        <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('orOut').textContent)">Copiar Reporte O-RADS</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="panel-lirads" class="rads-panel" style="display:none;max-width:1200px;margin:14px auto 24px;padding:0 16px;">
-    <div class="container" style="margin:0;padding:0;">
-      <div class="card">
-        <h2>ACR LI-RADS® CT/MRI — Observación Hepática (Alto Riesgo)</h2>
-        <div style="display:grid;gap:10px;">
-          <label>Tamaño (mm): <input id="liSize" type="number" min="3" max="200" value="22" style="width:90px;padding:4px 8px;"></label>
-          <label><input type="checkbox" id="liAphe" checked> Realce arterial no en anillo (APHE)</label>
-          <label><input type="checkbox" id="liWash" checked> Lavado (washout) no periférico</label>
-          <label><input type="checkbox" id="liCap"> Cápsula que realza</label>
-          <label><input type="checkbox" id="liGrowth"> Crecimiento umbral (≥50% en ≤6 meses)</label>
-          <label><input type="checkbox" id="liTiv"> Tumor en vena (TIV)</label>
-          <label><input type="checkbox" id="liLrm"> Características targetoides / LR-M</label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Reporte Estructurado LI-RADS</h2>
-        <pre id="liOut" style="white-space:pre-wrap;font-family:inherit;background:#f7f6f2;padding:12px;border-radius:8px;border:1px solid #cbd5e1;min-height:180px;"></pre>
-        <button type="button" class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('liOut').textContent)">Copiar Reporte LI-RADS</button>
-      </div>
-    </div>
-  </div>
-
-  <section style="max-width:1200px;margin:0 auto 28px;padding:0 16px;">
+<section style="max-width:1200px;margin:0 auto 28px;padding:0 16px;">
     <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0f4c45;border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <div>
         <strong style="font-size:1rem;color:#0f172a;">Pack Profesional Multi-RADS 2025–2026 (Word .docx + Macros Espanso + Tarjetas Rápidas)</strong>
-        <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">6 plantillas .docx (BI-RADS v2025, TI-RADS, O-RADS US y LI-RADS), fragmentos RIS (.csv), macros Espanso (.yml) y tarjeta rápida PDF.</p>
+        <p style="margin:4px 0 0 0;font-size:0.86rem;color:#475569;">147 combinaciones editables .docx (BI-RADS v2025 + CEM), Top 30 TC/RM/US, macros offline Espanso 1-clic (:birads25, :tirads, :orads, :lirads), glosario bilingüe RadLex (1,258 términos) y Hojas de Guardia PDF 300 DPI.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="pack-multirads.html" style="background:#ffffff;color:#0f4c45;border:1px solid #0f4c45;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 14px;border-radius:8px;white-space:nowrap;">Ver Vista Previa y Demo</a>
-        <a id="btnProPack" data-checkout="multirads_individual" href="pack-multirads.html" style="background:#0f4c45;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Pack Pro (US$ 39)</a>
+        <a id="btnProPack" data-checkout="multirads_individual" href="pack-multirads.html" style="background:#0f4c45;color:#ffffff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:10px 16px;border-radius:8px;white-space:nowrap;">Obtener Suite Pro (US$ 59 / $129)</a>
       </div>
     </div>
   </section>

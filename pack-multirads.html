@@ -3,138 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pack Profesional Multi-RADS V2 (147 Plantillas + Espanso 1-Clic + RadLex)</title>
-  <meta name="description" content="Pack V2: 147 plantillas BI-RADS v2025, TI-RADS, O-RADS US, LI-RADS, Top 30 TC/RM/US, Glosario RadLex y auto-instalador Espanso 1-clic. Zero-PHI.">
+  <title>Bohitío Store — Suite Multi-RADS v2025–2026 (147 Plantillas + Espanso + RadLex)</title>
+  <meta name="description" content="Suite profesional Zero-PHI: 147 combinaciones BI-RADS v2025 (incl. CEM), Top 30 TC/RM/US, macros offline Espanso 1-clic, glosario RadLex 1,258 términos y Hojas de Guardia PDF 300 DPI.">
   <link rel="canonical" href="https://mrjuanval.github.io/birads-v2025-builder/pack-multirads.html">
-  <meta property="og:title" content="Pack Profesional Multi-RADS 2025–2026 (Word + Espanso)">
-  <meta property="og:description" content="Estandariza reportes de Mama, Tiroides, Ovario e Hígado en segundos. Descarga inmediata en formato editable.">
-  <meta property="og:type" content="product">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Pack Profesional Multi-RADS 2025-2026",
-    "description": "6 plantillas Word (.docx) ACR BI-RADS v2025, TI-RADS, O-RADS US y LI-RADS + macros Espanso (.yml) + fragmentos RIS (.csv).",
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "USD",
-      "price": "39.00",
-      "availability": "https://schema.org/InStock"
-    }
-  }
-  </script>
+  <link rel="alternate" hreflang="es" href="https://mrjuanval.github.io/birads-v2025-builder/pack-multirads.html">
+  <link rel="alternate" hreflang="en" href="https://mrjuanval.github.io/birads-v2025-builder/en/pack-multirads.html">
   <style>
     :root { --bg:#f7f6f2; --surface:#fff; --primary:#0f4c45; --primary-soft:#f0fdfa; --accent:#b45309; --border:#cbd5e1; --text:#0f172a; --muted:#475569; --radius:12px; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    header { background:var(--primary); color:#fff; padding:18px 20px; border-bottom:3px solid var(--accent); }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
-    .header-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-    header h1 { margin:0; font-size:1.25rem; font-weight:800; }
-    header p { margin:2px 0 0; font-size:0.88rem; color:#ccfbf1; }
-    .nav-btn { display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.86rem; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25); }
-    main { padding:26px 0 48px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-bottom:20px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-    .pill { border:1px solid var(--primary); background:#fff; color:var(--primary); padding:7px 12px; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.85rem; }
-    .pill.active { background:var(--primary); color:#fff; }
-    pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:0.85rem; white-space:pre-wrap; margin:0; }
-    .price { font-size:1.45rem; font-weight:800; color:var(--accent); margin:6px 0 12px; }
-    .cta { display:block; text-align:center; padding:11px 16px; border-radius:8px; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; font-size:0.92rem; }
-    .cta-alt { background:#fff; color:var(--primary); border:1px solid var(--primary); }
-    ul { margin:0 0 16px; padding-left:18px; color:var(--muted); font-size:0.9rem; }
+    body { margin:0; font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .topbar { background:#0B1315; color:#F7F6F2; padding:7px 20px; font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .topbar a { color:#FDE68A; font-weight:700; }
+    header { background:var(--primary); color:#fff; padding:20px; border-bottom:3px solid var(--accent); }
+    .wrap { max-width:1140px; margin:0 auto; }
+    .coupon-bar { background:#fffbeb; border:1px solid #f59e0b; border-radius:10px; padding:12px 16px; margin:20px auto; font-size:0.88rem; color:#78350f; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; margin:18px 0 26px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card.featured { border:2px solid var(--primary); box-shadow:0 6px 20px rgba(15,76,69,0.08); }
+    .tier-badge { display:inline-block; font-size:0.74rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--primary-soft); color:var(--primary); margin-bottom:8px; }
+    .price { font-size:1.5rem; font-weight:800; color:var(--primary); margin:6px 0; }
+    .price small { font-size:0.82rem; color:var(--muted); font-weight:500; }
+    ul { padding-left:18px; font-size:0.88rem; color:var(--muted); margin:8px 0 16px; }
     li { margin-bottom:6px; }
-    footer { text-align:center; padding:20px; color:var(--muted); font-size:0.84rem; border-top:1px solid var(--border); }
+    .cta { display:block; text-align:center; padding:10px 14px; border-radius:8px; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; font-size:0.88rem; margin-bottom:8px; }
+    .cta-local { display:block; text-align:center; padding:9px 14px; border-radius:8px; background:#fff; color:var(--accent); border:1.5px solid var(--accent); text-decoration:none; font-weight:700; font-size:0.83rem; }
+    footer { text-align:center; padding:20px; font-size:0.82rem; color:var(--muted); border-top:1px solid var(--border); background:#fff; }
   </style>
 </head>
 <body>
-  <div style="background:#0B1315;color:#F7F6F2;padding:6px 20px;font-size:0.78rem;letter-spacing:0.04em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1E293B;"><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#B45309" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#F7F6F2"/></svg>BOHITÍO · Clinical AI &amp; Imaging Informatics</span><span style="color:#CBD5E1;">Dr. Juan Valdez, MD · Zero-PHI</span></div>
+  <div class="topbar">
+    <span><strong>BOHITÍO PRO</strong> · Productividad Radiológica Zero-PHI</span>
+    <span>Educational / Research &amp; Workflow Prototype — Not a Medical Device · <a href="en/pack-multirads.html">English (/en/)</a></span>
+  </div>
   <header>
-    <div class="wrap header-inner">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1>Pack Profesional Multi-RADS V2.1 (2025–2026)</h1>
-        <p>147 plantillas BI-RADS v2025 (incl. CEM y Cat. 0A/0B · Cat. 6 RM ≤ 2 cm) · TI-RADS / O-RADS / LI-RADS · Top 30 TC/RM/US · Glosario RadLex · Auto-instalador Espanso 1-clic</p>
+        <h1 style="margin:0;font-size:1.35rem;">Suite Profesional Bohitío Multi-RADS (Pago Único + 12 Meses de Actualizaciones)</h1>
+        <p style="margin:4px 0 0;color:#ccfbf1;font-size:0.9rem;">Dicta y estructura en Word/RIS sin conexión a internet · 100% Zero-PHI</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="nav-btn" href="index.html">← Calculadora Gratuita</a>
-        <a class="nav-btn" href="servicios.html">Servicios B2B</a>
-      </div>
+      <a href="index.html" style="color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,0.35);padding:8px 13px;border-radius:8px;font-weight:600;font-size:0.86rem;">← Volver al Calculador de 1 Lesión</a>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="card">
-      <h2 style="margin:0 0 8px;color:var(--primary);">Demo Interactiva de Velocidad: Auto-Instalador Espanso 1-Clic</h2>
-      <p style="margin:0 0 14px;color:var(--muted);">Escribe 6 caracteres y expande un informe RadLex completo en &lt;0.1 s dentro de Word, Google Docs o tu RIS:</p>
-      <div class="pill-row">
-        <button class="pill active" onclick="showMacro('birads', this)">:birads25</button>
-        <button class="pill" onclick="showMacro('cem', this)">:cem</button>
-        <button class="pill" onclick="showMacro('tirads', this)">:tirads</button>
-        <button class="pill" onclick="showMacro('orads', this)">:orads</button>
-        <button class="pill" onclick="showMacro('lirads', this)">:lirads</button>
-      </div>
-      <pre id="macroPreview">CATEGORÍA ACR BI-RADS v2025: [1/2/3/4A/4B/4C/5/6]. Conducta: [Control anual / Seguimiento 6 meses / Biopsia].</pre>
-    </section>
+  <main class="wrap" style="padding:0 16px 36px;">
+    <div class="coupon-bar">
+      <strong>Paridad Académica y Regional Activa en Polar.sh:</strong> Usa el código <code>LATAM40</code> (<strong>-40%</strong> médicos en América Latina y el Caribe → Suite Pro queda en <strong>US$ 77.40</strong> / Mama en <strong>US$ 35.40</strong>) o <code>RESIDENT35</code> (<strong>-35%</strong> médicos residentes y fellows).
+    </div>
 
-    <section class="grid-3">
+    <section class="grid">
       <article class="card">
-        <h3 style="margin:0 0 6px;">Solo BI-RADS v2025</h3>
-        <div class="price">US$ 19</div>
-        <ul>
-          <li>3 plantillas Word (.docx) de Mama (DM/DBT, US y Correlación).</li>
-          <li>Macros Espanso y fragmentos CSV de BI-RADS v2025.</li>
-          <li>Tarjeta de referencia rápida PDF.</li>
-        </ul>
-        <a class="cta cta-alt" data-checkout="birads_solo" href="#">Obtener Solo BI-RADS →</a>
+        <div>
+          <span class="tier-badge">TIER 1 · IMAGEN MAMARIA</span>
+          <h3 style="margin:0;">Breast Imaging Specialist Pack</h3>
+          <div class="price">US$ 59 <small>/ pago único</small></div>
+          <ul>
+            <li><strong>147 combinaciones editables (.docx)</strong> ACR BI-RADS v2025 (DM, DBT, US y Mamografía Contrastada CEM).</li>
+            <li>Correlación multimodal MG + US + RM y comparador Multi-Nódulo 1–3.</li>
+            <li>Macros offline <code>Espanso</code> (<code>:birads25</code>) + Hoja de Guardia PDF 300 DPI.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" data-checkout="birads_solo" href="https://buy.polar.sh/polar_cl_xF6EWJoWqqbV4BsLBMTXbjfLWBxcc2xz6qlcX0Kf92V">Comprar vía Polar.sh →</a>
+          <a class="cta-local" href="mailto:juan.e.vr@gmail.com?subject=Pago%20Local%20RD%20-%20Bohitio%20Tier%201%20Breast%20Pack">Pago Local RD (Transferencia / BCRD)</a>
+        </div>
       </article>
 
-      <article class="card" style="border:2px solid var(--primary);">
-        <h3 style="margin:0 0 6px;color:var(--primary);">Pack Multi-RADS V2.1 Individual</h3>
-        <div class="price">US$ 39</div>
-        <ul>
-          <li><strong>147 plantillas BI-RADS v2025</strong> (incl. <strong>CEM</strong>, Cat. 0A/0B y Cat. 6 RM ≤ 2 cm) + <strong>TI-RADS, O-RADS US y LI-RADS</strong>.</li>
-          <li><strong>Top 30 TC / RM / US</strong> + <strong>Glosario RadLex</strong> en español.</li>
-          <li><strong>Auto-instalador Espanso 1-clic</strong> (.yml) + tabla <strong>RIS (.csv)</strong>.</li>
-          <li>Licencia individual vitalicia + actualizaciones 2026.</li>
-        </ul>
-        <a class="cta" data-checkout="multirads_individual" href="#">Obtener Pack Individual →</a>
+      <article class="card featured">
+        <div>
+          <span class="tier-badge">TIER 2 · MÁS ELEGIDO (ES + EN)</span>
+          <h3 style="margin:0;">Complete Multi-RADS &amp; Cross-Sectional Pro Suite</h3>
+          <div class="price">US$ 129 <small>/ pago único</small></div>
+          <ul>
+            <li>Todo el Tier 1 (147 combinaciones BI-RADS v2025 + CEM) + <strong>TI-RADS, O-RADS US v2022 y LI-RADS</strong>.</li>
+            <li><strong>Top 30 esqueletos estructurados</strong> de TC, RM y Ultrasonido/Doppler.</li>
+            <li>Motor offline <code>Espanso</code> 1-clic + <strong>Glosario bilingüe RSNA/RadLex (1,258 términos)</strong> + Call Sheets PDF 300 DPI.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" data-checkout="multirads_individual" href="https://buy.polar.sh/polar_cl_WvlkeC78OOc2qAlMOdPGkh4tQRNLzBhLBExdy3Qalun">Comprar Suite Pro en Polar.sh →</a>
+          <a class="cta-local" href="mailto:juan.e.vr@gmail.com?subject=Pago%20Local%20RD%20-%20Bohitio%20Tier%202%20Suite%20Pro">Pago Local RD (Transferencia / Pago al Instante BCRD)</a>
+        </div>
       </article>
 
       <article class="card">
-        <h3 style="margin:0 0 6px;">Licencia Centro Diagnóstico</h3>
-        <div class="price">US$ 69</div>
-        <ul>
-          <li>Todo el Pack Multi-RADS 2025–2026 para <strong>hasta 10 estaciones</strong>.</li>
-          <li>Ideal para estandarizar reportes entre varios radiólogos.</li>
-          <li>Incluye guía de despliegue rápido en 3 minutos.</li>
-        </ul>
-        <a class="cta cta-alt" data-checkout="multirads_centro" href="#">Obtener Licencia Centro →</a>
+        <div>
+          <span class="tier-badge">TIER 3 · EQUIPOS (5 SEATS)</span>
+          <h3 style="margin:0;">Diagnostic Center License</h3>
+          <div class="price">US$ 349 <small>/ 5 estaciones</small></div>
+          <ul>
+            <li>Licencia multi-estación (hasta 5 radiólogos/estaciones de dictado) de la Suite Completa ES + EN.</li>
+            <li>Estandarización de léxico institucional ACR v2025 + despliegue offline Zero-PHI.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" data-checkout="multirads_centro" href="https://buy.polar.sh/polar_cl_IojLO5le1hYvBdIbzAVSsz1PQBo51p0rll7EF0bRRDF">Licencia Centro (5 Seats) →</a>
+          <a class="cta-local" href="mailto:juan.e.vr@gmail.com?subject=Pago%20Local%20RD%20-%20Licencia%20Centro%205%20Seats">Facturación / Transferencia Local RD</a>
+        </div>
       </article>
-    </section>
 
-    <section class="card" style="background:var(--primary-soft);border-color:#99f6e4;">
-      <strong>Evidencia LATAM &amp; Preguntas Frecuentes:</strong> En Latinoamérica, el <strong>74.6&nbsp;% de los radiólogos</strong> y el <strong>84.1&nbsp;% de los médicos referentes</strong> prefieren reportes estructurados (SciELO 2026). Compatible con Microsoft Word (Windows/Mac), LibreOffice y cualquier RIS/dictado. Funciona 100% sin internet (Zero-PHI). Herramienta de productividad documental; el médico firmante valida el informe final.
+      <article class="card">
+        <div>
+          <span class="tier-badge">TIER 4 · DEPARTAMENTO (15 SEATS)</span>
+          <h3 style="margin:0;">Hospital Department &amp; Residency License</h3>
+          <div class="price">US$ 799 <small>/ 15 estaciones</small></div>
+          <ul>
+            <li>Hasta 15 estaciones para servicios hospitalarios y programas de residencia de radiología.</li>
+            <li>Incluye Call Sheets imprimibles 300 DPI y guía de despliegue Zero-PHI.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="cta" href="mailto:juan.e.vr@gmail.com?subject=Licencia%20Departamento%2015%20Seats%20-%20Bohitio">Solicitar Orden Departamental →</a>
+        </div>
+      </article>
     </section>
   </main>
 
-  <footer>© 2026 Dr. Juan Enrique Valdez Rodríguez · <a href="mailto:juan.e.vr@gmail.com">juan.e.vr@gmail.com</a></footer>
-
-  <script>
-    const MACROS = {
-      birads: "CATEGORÍA ACR BI-RADS v2025: [0A/0B/1/2/3/4A/4B/4C/5/6]. Conducta: [Proyecciones/Previos / Control anual / Seguimiento 6 meses / Biopsia].",
-      cem: "MAMOGRAFÍA CONTRASTADA (CEM · BI-RADS v2025): BPE [mínimo/leve/moderado/marcado]. Realce en imagen recombinada [Ausente / Masa / No masa]. Categoría BI-RADS [1-6].",
-      tirads: "ACR TI-RADS: Composición [___], Ecogenicidad [___], Forma [___], Margen [___], Focos [___]. Total: [___] pts -> TR[1-5].",
-      orads: "ACR O-RADS US: Lesión [___] de [___] mm, Doppler Score [1-4]. Categoría O-RADS [0-5].",
-      lirads: "ACR LI-RADS: Segmento [___], [___] mm. APHE [Sí/No], Lavado [Sí/No], Cápsula [Sí/No]. Categoría LR-[1-5/M/TIV]."
-    };
-    function showMacro(key, btn) {
-      document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("macroPreview").textContent = MACROS[key] || "";
-    }
-  </script>
+  <footer>
+    <strong>Educational / Research &amp; Workflow Prototype — Not a Medical Device.</strong> Instrumento de productividad documental offline Zero-PHI; no sustituye estaciones diagnósticas certificadas. · © 2026 Dr. Juan E. Valdez Rodríguez.
+  </footer>
   <script src="checkout_config.js"></script>
 </body>
 </html>

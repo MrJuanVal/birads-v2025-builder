@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bohitío Multi-RADS Zero-PHI Structured Reporting Builder (ACR BI-RADS v2025 · TI-RADS · O-RADS · LI-RADS)</title>
+  <meta name="description" content="100% client-side, Zero-PHI structured radiology reporting demo for ACR BI-RADS v2025, TI-RADS, O-RADS US v2022, and LI-RADS using deterministic rule tables.">
+  <link rel="canonical" href="https://mrjuanval.github.io/birads-v2025-builder/en/">
+  <link rel="alternate" hreflang="en" href="https://mrjuanval.github.io/birads-v2025-builder/en/">
+  <link rel="alternate" hreflang="es" href="https://mrjuanval.github.io/birads-v2025-builder/">
+  <style>
+    :root { --bg:#f7f6f2; --surface:#ffffff; --primary:#0f4c45; --primary-hover:#0a3833; --primary-soft:#f0fdfa; --accent:#b45309; --border:#cbd5e1; --text:#0f172a; --muted:#475569; --radius:12px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .topbar { background:#0B1315; color:#F7F6F2; padding:7px 20px; font-size:0.78rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .topbar a { color:#FDE68A; font-weight:700; text-decoration:underline; }
+    header { background:var(--primary); color:#fff; padding:18px 20px; border-bottom:3px solid var(--accent); }
+    .wrap { max-width:1160px; margin:0 auto; }
+    .head-flex { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    header h1 { margin:0; font-size:1.3rem; font-weight:800; }
+    header p { margin:3px 0 0; font-size:0.88rem; color:#ccfbf1; }
+    .nav-btn { display:inline-block; padding:8px 13px; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; text-decoration:none; font-weight:600; font-size:0.85rem; border:1px solid rgba(255,255,255,0.25); }
+    .tabs { max-width:1160px; margin:18px auto 0; padding:0 16px; display:flex; gap:8px; flex-wrap:wrap; }
+    .tab-btn { padding:9px 15px; border-radius:9px; border:1px solid var(--border); background:#fff; color:var(--text); font-weight:700; cursor:pointer; font-size:0.88rem; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .tab-btn.locked { background:#fffbeb; color:#92400e; border-color:#f59e0b; }
+    .grid { max-width:1160px; margin:16px auto 28px; padding:0 16px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; }
+    .card h2 { margin:0 0 12px; font-size:1.08rem; color:var(--primary); }
+    .field { margin-bottom:11px; }
+    .field label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; }
+    select, input[type="number"] { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; }
+    pre { white-space:pre-wrap; background:#f7f6f2; border:1px solid var(--border); border-radius:8px; padding:14px; font-size:0.88rem; min-height:210px; font-family:'Inter',sans-serif; margin:0 0 12px; }
+    .btn-primary { background:var(--primary); color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; text-decoration:none; display:inline-block; }
+    .btn-accent { background:var(--accent); color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; text-decoration:none; display:inline-block; }
+    .pro-banner { margin-top:14px; padding:13px 15px; border-radius:10px; background:#fffbeb; border:1px solid #f59e0b; font-size:0.84rem; color:#78350f; }
+    footer { text-align:center; padding:20px 16px; font-size:0.82rem; color:var(--muted); border-top:1px solid var(--border); background:#fff; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span><strong>BOHITÍO</strong> · Clinical AI &amp; Imaging Informatics (100% Client-Side, Zero-PHI)</span>
+    <span>Educational / Research &amp; Workflow Prototype — Not a Medical Device · <a href="../index.html">Español (ES)</a></span>
+  </div>
+  <header>
+    <div class="wrap head-flex">
+      <div>
+        <h1>Multi-RADS Zero-PHI Deterministic Report Builder (Single-Lesion Demo)</h1>
+        <p>ACR BI-RADS® v2025 · TI-RADS™ · O-RADS™ US v2022 · LI-RADS® CT/MRI · Built by Juan E. Valdez Rodríguez, MD</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="nav-btn" href="pack-multirads.html">Pro Suite &amp; Espanso Macros →</a>
+        <a class="nav-btn" href="https://github.com/MrJuanVal" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('birads', this)">Breast · ACR BI-RADS® v2025</button>
+    <button class="tab-btn" onclick="switchTab('tirads', this)">Thyroid · ACR TI-RADS™</button>
+    <button class="tab-btn" onclick="switchTab('orads', this)">Adnexal · O-RADS™ US</button>
+    <button class="tab-btn" onclick="switchTab('lirads', this)">Liver · LI-RADS® CT/MRI</button>
+    <button class="tab-btn locked" onclick="window.location.href='pack-multirads.html'">🔒 CEM v2025 &amp; Multi-Nodule 1–3 (Pro)</button>
+  </div>
+
+  <!-- BI-RADS v2025 SINGLE LESION -->
+  <div id="tab-birads" class="grid">
+    <div class="card">
+      <h2>ACR BI-RADS® v2025 — Single-Lesion Descriptor Engine</h2>
+      <div class="field">
+        <label for="bMod">Modality</label>
+        <select id="bMod" onchange="renderBirads()">
+          <option value="Digital Mammography (DM)">Digital Mammography (DM)</option>
+          <option value="Digital Breast Tomosynthesis (DBT / 2D Synthetic)" selected>Digital Breast Tomosynthesis (DBT / SM)</option>
+          <option value="PRO_CEM">🔒 Contrast-Enhanced Mammography (CEM v2025 — Pro Suite)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bComp">Breast Composition (ACR v2025)</label>
+        <select id="bComp" onchange="renderBirads()">
+          <option value="A: The breasts are almost entirely fatty.">A — Almost entirely fatty</option>
+          <option value="B: There are scattered areas of fibroglandular density." selected>B — Scattered areas of fibroglandular density</option>
+          <option value="C: The breasts are heterogeneously dense, which may obscure small masses.">C — Heterogeneously dense</option>
+          <option value="D: The breasts are extremely dense, which lowers the sensitivity of mammography.">D — Extremely dense</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bSide">Laterality &amp; Clock-Face Location</label>
+        <select id="bSide" onchange="renderBirads()">
+          <option value="Right breast, upper outer quadrant (10 o'clock)">Right breast — Upper outer quadrant (10 o'clock)</option>
+          <option value="Left breast, upper outer quadrant (2 o'clock)">Left breast — Upper outer quadrant (2 o'clock)</option>
+          <option value="Bilateral negative screening examination">Bilateral — No focal dominant mass or architectural distortion</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bSize">Maximum Mass Dimension (mm)</label>
+        <input type="number" id="bSize" value="14" min="2" max="120" oninput="renderBirads()">
+      </div>
+      <div class="field">
+        <label for="bShape">Mass Shape &amp; Margin (v2025 Lexicon — retires 'microlobulated' on MG)</label>
+        <select id="bShape" onchange="renderBirads()">
+          <option value="oval shape, circumscribed margin, equal density|2">Oval, circumscribed margin, equal density</option>
+          <option value="lobulated shape, indistinct margin, high density|4B" selected>Lobulated shape (v2025), indistinct margin, high density</option>
+          <option value="irregular shape, spiculated margin, high density|5">Irregular shape, spiculated margin, high density</option>
+        </select>
+      </div>
+      <div class="pro-banner">
+        <strong>🔒 Pro Suite Gate:</strong> Free browser mode evaluates <strong>1 individual lesion</strong> with zero template persistence. Contrast-Enhanced Mammography (CEM v2025 BPE/RC rules), Multimodal MG+US+MRI Correlation, Multi-Nodule 1–3 comparison, 147 editable <code>.docx</code> templates, and offline <code>Espanso</code> macros are exclusive to <a href="pack-multirads.html" style="color:#0f4c45;font-weight:700;">Bohitío Pro (US$ 59 / US$ 129 · Coupon RESIDENT35 / LATAM40)</a>.
+      </div>
+    </div>
+    <div class="card">
+      <h2>Structured Output (Pure Morphological Separation)</h2>
+      <pre id="bOut"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="copyPre('bOut')">Copy Structured Text</button>
+        <a class="btn-accent" href="pack-multirads.html">Unlock 147 .docx + Espanso (:birads25) →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TI-RADS -->
+  <div id="tab-tirads" class="grid" style="display:none;">
+    <div class="card">
+      <h2>ACR TI-RADS™ — Deterministic Point &amp; FNA Threshold Engine</h2>
+      <div class="field"><label>Max Dimension (mm)</label><input type="number" id="tSz" value="16" min="1" max="120" oninput="renderTirads()"></div>
+      <div class="field"><label>Composition</label><select id="tC" onchange="renderTirads()"><option value="0|cystic or spongiform">Cystic / Spongiform (0 pts)</option><option value="1|mixed cystic and solid">Mixed cystic and solid (1 pt)</option><option value="2|solid or almost completely solid" selected>Solid / almost completely solid (2 pts)</option></select></div>
+      <div class="field"><label>Echogenicity</label><select id="tE" onchange="renderTirads()"><option value="1|hyperechoic or isoechoic">Hyperechoic / Isoechoic (1 pt)</option><option value="2|hypoechoic" selected>Hypoechoic (2 pts)</option><option value="3|very hypoechoic">Very hypoechoic (3 pts)</option></select></div>
+      <div class="field"><label>Shape</label><select id="tS" onchange="renderTirads()"><option value="0|wider-than-tall" selected>Wider-than-tall (0 pts)</option><option value="3|taller-than-wide">Taller-than-wide (3 pts)</option></select></div>
+      <div class="field"><label>Margins &amp; Echogenic Foci</label><select id="tMF" onchange="renderTirads()"><option value="0|smooth margins without punctate echogenic foci" selected>Smooth margins, no echogenic foci (0 pts)</option><option value="2|lobulated/irregular margins">Lobulated or irregular margins (2 pts)</option><option value="3|punctate echogenic foci">Punctate echogenic foci (3 pts)</option></select></div>
+    </div>
+    <div class="card">
+      <h2>ACR TI-RADS™ Output</h2>
+      <pre id="tOut"></pre>
+      <button class="btn-primary" onclick="copyPre('tOut')">Copy TI-RADS Report</button>
+    </div>
+  </div>
+
+  <!-- O-RADS US -->
+  <div id="tab-orads" class="grid" style="display:none;">
+    <div class="card">
+      <h2>ACR O-RADS™ US v2022 — Adnexal Risk Stratification</h2>
+      <div class="field"><label>Menopausal Status</label><select id="oM" onchange="renderOrads()"><option value="premenopausal">Premenopausal</option><option value="postmenopausal">Postmenopausal</option></select></div>
+      <div class="field"><label>Largest Diameter (mm)</label><input type="number" id="oSz" value="42" min="5" max="250" oninput="renderOrads()"></div>
+      <div class="field"><label>Morphology</label><select id="oMo" onchange="renderOrads()"><option value="simple">Simple unilocular cyst (smooth, anechoic)</option><option value="multiloc">Multilocular cyst, smooth inner wall (&lt;100 mm, CS 1–2)</option><option value="solid">Unilocular cyst with papillary projection / solid component</option></select></div>
+    </div>
+    <div class="card">
+      <h2>ACR O-RADS™ US Output</h2>
+      <pre id="oOut"></pre>
+      <button class="btn-primary" onclick="copyPre('oOut')">Copy O-RADS Report</button>
+    </div>
+  </div>
+
+  <!-- LI-RADS -->
+  <div id="tab-lirads" class="grid" style="display:none;">
+    <div class="card">
+      <h2>ACR LI-RADS® CT/MRI — High-Risk Hepatic Observation</h2>
+      <div class="field"><label>Observation Size (mm)</label><input type="number" id="lSz" value="22" min="3" max="180" oninput="renderLirads()"></div>
+      <div class="field"><label>Nonrim Arterial Phase Hyperenhancement (APHE)</label><select id="lA" onchange="renderLirads()"><option value="1" selected>Present (Nonrim APHE)</option><option value="0">Absent</option></select></div>
+      <div class="field"><label>Additional Major Features (Nonperipheral Washout / Enhancing Capsule / Threshold Growth)</label><select id="lMaj" onchange="renderLirads()"><option value="0">0 major features</option><option value="1" selected>1 major feature (e.g., nonperipheral washout)</option><option value="2">2 or more major features</option></select></div>
+    </div>
+    <div class="card">
+      <h2>ACR LI-RADS® Output</h2>
+      <pre id="lOut"></pre>
+      <button class="btn-primary" onclick="copyPre('lOut')">Copy LI-RADS Report</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Educational / Research &amp; Workflow Prototype — Not a Medical Device.</strong> 100% client-side execution (Zero-PHI: no patient data leaves your browser). Clinical interpretation and final diagnostic responsibility rest solely with the signing physician. · © 2026 Juan E. Valdez Rodríguez, MD.
+  </footer>
+
+  <script src="../checkout_config.js"></script>
+  <script>
+    function switchTab(id, btn) {
+      ['birads','tirads','orads','lirads'].forEach(k => {
+        document.getElementById('tab-' + k).style.display = (k === id) ? 'grid' : 'none';
+      });
+      document.querySelectorAll('.tab-btn:not(.locked)').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function copyPre(id) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt);
+    }
+    function renderBirads() {
+      const modSel = document.getElementById('bMod');
+      if (modSel.value === 'PRO_CEM') { modSel.value = 'Digital Breast Tomosynthesis (DBT / 2D Synthetic)'; window.location.href = 'pack-multirads.html'; return; }
+      const comp = document.getElementById('bComp').value;
+      const side = document.getElementById('bSide').value;
+      const sz = document.getElementById('bSize').value;
+      const [desc, cat] = document.getElementById('bShape').value.split('|');
+      let body = `TECHNIQUE: ${modSel.value}.
+BREAST COMPOSITION: ${comp}
+`;
+      if (side.startsWith('Bilateral')) {
+        body += `FINDINGS: No suspicious dominant mass, architectural distortion, or grouped suspicious microcalcifications.
+
+ASSESSMENT: ACR BI-RADS 1 — Negative.
+RECOMMENDATION: Routine annual screening mammography.`;
+      } else {
+        const rec = cat === '2' ? 'Routine annual screening.' : 'Image-guided core needle biopsy for histopathological correlation.';
+        body += `FINDINGS: ${side}, ${sz} mm mass demonstrating ${desc}.
+
+ASSESSMENT: ACR BI-RADS ${cat}.
+RECOMMENDATION: ${rec}`;
+      }
+      document.getElementById('bOut').textContent = body;
+    }
+    function renderTirads() {
+      const sz = Number(document.getElementById('tSz').value || 0);
+      const [p1, t1] = document.getElementById('tC').value.split('|');
+      const [p2, t2] = document.getElementById('tE').value.split('|');
+      const [p3, t3] = document.getElementById('tS').value.split('|');
+      const [p4, t4] = document.getElementById('tMF').value.split('|');
+      const pts = Number(p1)+Number(p2)+Number(p3)+Number(p4);
+      let tr = 'TR2 (Not Suspicious)', rec = 'No FNA required.';
+      if (pts === 0) tr = 'TR1 (Benign)';
+      else if (pts === 3) { tr = 'TR3 (Mildly Suspicious)'; rec = sz >= 25 ? 'FNA recommended (>= 25 mm).' : (sz >= 15 ? 'Follow-up US (>= 15 mm).' : 'No FNA (< 15 mm).'); }
+      else if (pts >= 4 && pts <= 6) { tr = 'TR4 (Moderately Suspicious)'; rec = sz >= 15 ? 'FNA recommended (>= 15 mm).' : (sz >= 10 ? 'Follow-up US (>= 10 mm).' : 'No FNA (< 10 mm).'); }
+      else if (pts >= 7) { tr = 'TR5 (Highly Suspicious)'; rec = sz >= 10 ? 'FNA recommended (>= 10 mm).' : 'Follow-up US (>= 5 mm).'; }
+      document.getElementById('tOut').textContent = `FINDINGS: ${sz} mm thyroid nodule: ${t1}, ${t2}, ${t3}, ${t4}.
+
+ACR TI-RADS SCORE: ${pts} points -> ${tr}.
+RECOMMENDATION: ${rec}`;
+    }
+    function renderOrads() {
+      const m = document.getElementById('oM').value;
+      const sz = Number(document.getElementById('oSz').value || 0);
+      const mo = document.getElementById('oMo').value;
+      let cat = 'O-RADS 2 (Almost Certainly Benign)', rec = 'Conservative management per ACR O-RADS US v2022.';
+      if (mo === 'simple' && m === 'premenopausal' && sz <= 30) { cat = 'O-RADS 1 (Physiologic)'; rec = 'Normal follicle; no follow-up.'; }
+      else if (mo === 'multiloc') { cat = 'O-RADS 3 (Low Risk, 1% to <10%)'; rec = 'Gynecologic management / pelvic US or MRI follow-up.'; }
+      else if (mo === 'solid') { cat = 'O-RADS 4–5 (Intermediate-to-High Risk)'; rec = 'Specialist ultrasound / pelvic MRI or gynecologic oncology referral.'; }
+      document.getElementById('oOut').textContent = `FINDINGS: ${sz} mm adnexal lesion in a ${m} patient (${mo} morphology).
+
+ASSESSMENT: ACR ${cat}.
+RECOMMENDATION: ${rec}`;
+    }
+    function renderLirads() {
+      const sz = Number(document.getElementById('lSz').value || 0);
+      const aphe = document.getElementById('lA').value === '1';
+      const maj = Number(document.getElementById('lMaj').value);
+      let cat = 'LR-3 (Intermediate probability of malignancy)';
+      if (aphe && ((sz >= 20 && maj >= 1) || (sz >= 10 && sz < 20 && maj >= 2))) cat = 'LR-5 (Definitely HCC)';
+      else if (aphe && sz >= 10) cat = 'LR-4 (Probably HCC)';
+      document.getElementById('lOut').textContent = `FINDINGS: ${sz} mm hepatic observation, ${aphe ? 'nonrim APHE present' : 'no APHE'}, ${maj} additional major feature(s).
+
+ASSESSMENT: ACR ${cat}.`;
+    }
+    renderBirads(); renderTirads(); renderOrads(); renderLirads();
+  </script>
+</body>
+</html>
